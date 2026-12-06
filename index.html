@@ -287,6 +287,75 @@ details.job.bc.done summary h3{color:var(--muted)}
 
 @media(max-width:560px){.fields{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.live span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
+
+/* ---------- Orders tab (007, 12/6/2026): quotes in 4 steps, split, shop fund ---------- */
+.tabs .col{grid-template-columns:repeat(6,minmax(0,1fr))}
+.tabs button{font-size:12px;padding-inline:2px}
+.oseg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:4px;margin:0 0 16px}
+.oseg button{font:800 14px var(--font);color:var(--muted);background:none;border:0;border-radius:999px;min-height:40px;cursor:pointer}
+.oseg button[aria-pressed=true]{background:var(--or);color:#0b0b0c}
+.h-ord{--sc:var(--c-or);--sct:var(--t-or)}.h-lb{--sc:var(--c-lb);--sct:var(--t-lb)}.h-gr{--sc:var(--c-gr);--sct:var(--t-gr)}.h-ye{--sc:var(--c-ye);--sct:var(--t-ye)}.h-re{--sc:var(--c-re);--sct:var(--t-re)}
+.qhead{border-radius:12px;padding:16px;margin:0 0 16px;color:#f4f6f7;background:linear-gradient(100deg,#f85800 0%,#b33c00 38%,rgba(11,11,12,0) 78%),repeating-linear-gradient(45deg,#141516 0 3px,#0b0b0c 3px 6px)}
+.qhead small{display:block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.qhead h2{font-family:var(--disp);font-weight:400;font-size:32px;line-height:1.1;text-transform:uppercase;margin:4px 0 0;color:#f4f6f7}
+.qhead .row2{margin-top:12px}
+.stepper{list-style:none;margin:0 0 16px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.stepper button{width:100%;display:flex;flex-direction:column;gap:4px;background:none;border:0;padding:0;cursor:pointer;font:800 12px var(--font);color:var(--muted);text-align:center;min-height:44px}
+.stepper button i{display:block;height:8px;border-radius:4px;background:var(--line)}
+.stepper button.past i{background:var(--or)}
+.stepper button[aria-current=step] i{background:var(--or);box-shadow:0 0 12px var(--or)}
+.stepper button[aria-current=step]{color:var(--ordk)}
+.pick{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;min-height:64px;padding:12px 16px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--ink);font:inherit;text-align:left;cursor:pointer;margin-bottom:8px}
+.pick b{font-weight:800}
+.pick small{font-size:12px;color:var(--muted)}
+.pick[aria-pressed=true]{background:var(--orbg);border:2px solid var(--or);box-shadow:0 0 24px color-mix(in srgb,var(--or) 25%,transparent)}
+.pick.pz[aria-pressed=true]{background:var(--watchbg);border-color:var(--c-ye);box-shadow:0 0 24px color-mix(in srgb,var(--c-ye) 25%,transparent)}
+.pick .top2{display:flex;justify-content:space-between;align-items:baseline;width:100%;gap:12px}
+.pick .big{font-family:var(--disp);font-size:32px;line-height:1}
+.pick .pf{font-size:14px;font-weight:700;color:var(--t-gr)}
+.pick .pf.neg{color:var(--t-re)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:48px;padding:0 16px;border-radius:24px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:700 14px var(--font);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--lb);border-color:var(--lb);color:#0b0b0c}
+.ln{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 16px;border-top:1px solid var(--line);font-size:14px}
+.ln:first-child{border-top:0}
+.ln>span:first-child{color:var(--muted)}
+.ln b,.ln .v{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink)}
+.ln.tot{font-size:16px}
+.ln.tot>span:first-child{color:var(--ink);font-weight:800}
+.ln .disp{font-family:var(--disp);font-weight:400;font-size:24px;line-height:1}
+.ln input[type=text]{width:112px;min-height:40px;text-align:right}
+.ln .nmx{flex:1;min-width:0}
+.ln .nmx small{display:block;font-size:12px;color:var(--muted)}
+.ln.part>span:first-child{color:var(--ink)}
+.stepn{display:flex;align-items:center;gap:8px}
+.stepn button{width:48px;height:48px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:800 24px var(--font);cursor:pointer}
+.stepn input{width:72px;min-height:48px;text-align:center;font-weight:800;font-size:20px}
+.shares{display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:8px;padding:0 16px 12px;text-align:center}
+.shares div{border-radius:10px;padding:8px 4px;background:var(--soft);border-top:4px solid var(--mc,var(--line))}
+.shares small{display:block;font-size:12px;color:var(--muted);font-weight:700}
+.shares b{font-weight:800;font-variant-numeric:tabular-nums}
+.mem{display:flex;align-items:center;gap:12px;padding:8px 16px;border-top:1px solid var(--line)}
+.mem:first-child{border-top:0}
+.mem .dot{width:12px;height:12px;border-radius:50%;flex:none;background:var(--mc);box-shadow:0 0 8px var(--mc)}
+.mem .nmx{flex:1;min-width:0}
+.mem .nmx small{display:block;font-size:12px;color:var(--muted)}
+.mem.off{opacity:.55}
+.bigbal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 16px}
+.bigbal div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;box-shadow:var(--shadow)}
+.bigbal div:first-child{border-color:color-mix(in srgb,var(--c-ye) 60%,transparent);box-shadow:0 0 24px color-mix(in srgb,var(--c-ye) 20%,transparent),var(--shadow)}
+.bigbal small{display:block;font-size:12px;color:var(--muted);font-weight:700}
+.bigbal b{font-family:var(--disp);font-weight:400;font-size:28px;line-height:1.1;font-variant-numeric:tabular-nums}
+.bigbal div:first-child b{color:var(--t-ye)}
+.amtp{color:var(--t-gr)}.amtn{color:var(--ink)}
+.ostat{font-size:12px;font-weight:800;padding:0 8px;border-radius:999px;line-height:1.6;white-space:nowrap}
+.os-quote{background:var(--watchbg);color:var(--watch)}.os-deposit{background:var(--bluebg);color:var(--blue)}.os-build{background:var(--orbg);color:var(--ordk)}.os-sold{background:var(--grnbg);color:var(--grn)}.os-cancelled{color:var(--muted);box-shadow:inset 0 0 0 1px var(--line)}
+.flag.owe{background:var(--watchbg);color:var(--watch)}
+.qbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px}
+.btn.go{background:var(--c-gr);border-color:var(--c-gr);color:#0b0b0c;box-shadow:0 0 16px color-mix(in srgb,var(--c-gr) 45%,transparent)}
+.ex{font-weight:500;color:var(--muted);font-size:12px}
+@media(max-width:480px){.bigbal{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.bigbal div:first-child{grid-column:1 / -1}}
+.ln.off,.body.off{opacity:.55}
 </style>
 
 <style>
@@ -321,6 +390,7 @@ details.job.bc.done summary h3{color:var(--muted)}
 <section id="t-jobs" data-tab="jobs" hidden></section>
 <section id="t-todo" data-tab="todo" hidden></section>
 <section id="t-money" data-tab="money" hidden></section>
+<section id="t-orders" data-tab="orders" hidden></section>
 <section id="t-ref" data-tab="ref" hidden></section>
 <p class="foot">Everything here is shared and refreshes every few seconds. Store prices are from listings on 12/6/2026 and change often; "est." means no price was listed.<br>
 <button class="btn sm" type="button" id="theme" style="margin-top:8px"></button> <button class="btn sm" type="button" id="lock" style="margin-top:8px">Lock this device</button></p>
@@ -355,6 +425,7 @@ const TABS=[["now","Now",'<path d="M12 3v3M12 18v3M3 12h3M18 12h3" stroke="curre
 ["jobs","Jobs",'<rect x="4" y="4" width="16" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 9h8M8 13h8M8 17h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'],
 ["todo","To-dos",'<rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 12.5l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'],
 ["money","Supplies",'<path d="M5 8h14l-1 12H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 10V7a3 3 0 0 1 6 0v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'],
+["orders","Orders",'<path d="M7 3h10v18l-2.5-1.8L12 21l-2.5-1.8L7 21z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 8h4M10 12h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'],
 ["ref","Reference",'<path d="M5 4h10a4 4 0 0 1 4 4v12H9a4 4 0 0 1-4-4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 9h6M9 13h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>']];
 const DOTS=[2,4,6,8,14,16];
 const bcol=j=>{const i=D.jobs.slice().sort((a,b)=>TRACKS.indexOf(a.track)-TRACKS.indexOf(b.track)||(a.ord||0)-(b.ord||0)).findIndex(x=>x.id===j.id);return " bc b"+(Math.max(0,i)%5)};
@@ -378,7 +449,7 @@ const okOwner=o=>PEOPLE.includes(o)?o:"";
 
 let pass=load("squier-pass")||"",me=load("squier-as");if(!PEOPLE.includes(me))me="";
 let tab=load("squier-tab");if(!TABS.some(t=>t[0]===tab))tab="now";
-let D={jobs:[],updates:[],steps:[],todos:[],items:[],builds:[],refs:[],stages:[],today:""},rev=-1,loaded=false;
+let D={jobs:[],updates:[],steps:[],todos:[],items:[],builds:[],refs:[],stages:[],otypes:[],members:[],pays:[],moves:[],conf:{},today:""},rev=-1,loaded=false;
 let person="all",showDone=load("squier-showdone")??true;
 let seen=load("squier-seen");
 const opened=new Set(load("squier-open")||[]);
@@ -450,8 +521,8 @@ let h="";
 /* new since last visit */
 const fresh=seen?D.updates.filter(u=>Date.parse(u.at)>seen&&u.as_name!==me):[];
 const jt=id=>(D.jobs.find(j=>j.id===id)||{}).title;
-const feed=fresh.slice(0,ui.more?60:8).map(u=>{const where=u.area==="todo"?(jt(u.job)?"To-dos · "+jt(u.job):"To-dos"):u.area==="money"?"Supplies":u.area==="ref"?"Reference":jt(u.job)||"A deleted job";
-return `<div class="lrow"${u.job&&jt(u.job)&&u.area!=="todo"?` role="button" tabindex="0" data-go-job="${esc(u.job)}"`:u.area!=="job"?` role="button" tabindex="0" data-go-tab="${u.area==="ref"?"ref":u.area==="todo"?"todo":"money"}"`:""}><span class="t" style="font-size:16px">${esc(where)}</span><span class="s">${esc(u.body)}</span><span class="r">${esc(okOwner(u.as_name)||"Someone")}<br><span style="font-weight:600;color:var(--muted)">${esc(when(u.at))}</span></span></div>`}).join("");
+const feed=fresh.slice(0,ui.more?60:8).map(u=>{const where=u.area==="todo"?(jt(u.job)?"To-dos · "+jt(u.job):"To-dos"):u.area==="money"?"Supplies":u.area==="ref"?"Reference":u.area==="order"?"Orders":u.area==="fund"?"Shop fund":jt(u.job)||"A deleted job";
+return `<div class="lrow"${u.job&&jt(u.job)&&u.area!=="todo"?` role="button" tabindex="0" data-go-job="${esc(u.job)}"`:u.area!=="job"?` role="button" tabindex="0" data-go-tab="${u.area==="ref"?"ref":u.area==="todo"?"todo":u.area==="order"||u.area==="fund"?"orders":"money"}"`:""}><span class="t" style="font-size:16px">${esc(where)}</span><span class="s">${esc(u.body)}</span><span class="r">${esc(okOwner(u.as_name)||"Someone")}<br><span style="font-weight:600;color:var(--muted)">${esc(when(u.at))}</span></span></div>`}).join("");
 h+=sec("h-new","What's new",fresh.length?`<button class="btn sm" type="button" data-act="seen">Mark all seen</button>`:"",
 fresh.length?`<div class="group">${feed}${fresh.length>8&&!ui.more?`<div class="lrow" role="button" tabindex="0" data-act="more"><span class="t" style="font-size:16px">Show ${fresh.length-8} more</span></div>`:""}</div>`:`<p class="hint">Nothing new${me?" from the others":""}${seen?" since "+esc(when(seen)):""}.</p>`);
 
@@ -479,6 +550,9 @@ h+=nowTodos;
 const nj=open.filter(j=>F.get(j.id).nudge);
 if(nj.length)h+=sec("h-nudge","Needs a nudge","",`<p class="hint">Waiting 3+ days. Check in, then tap Nudged.</p><div class="group">${nj.map(j=>lrow(j,`<button class="btn" type="button" data-act="nudge" data-id="${esc(j.id)}">Nudged</button>`)).join("")}</div>`);
 
+/* the shop fund owes someone (until Paid back) */
+const ob=owedBy();
+if(ob.length)h+=sec("h-td","Fund owes","",`<div class="group">${ob.map(([m,v])=>`<div class="lrow" role="button" tabindex="0" data-go-tab="orders" data-oview="fund"><span class="t">${esc((member(m)||{}).name||"?")}</span><span class="s">Paid for supplies; the shop fund pays it back</span><span class="r">${m2(v)}</span></div>`).join("")}</div>`);
 $("t-now").innerHTML=h};
 
 /* ---------- Jobs ---------- */
@@ -568,15 +642,20 @@ const gl=groups.map(([g,its],gi)=>{const n=its.length,hh=its.filter(i=>i.bought_
 const sub=sum(its),rem=its.filter(i=>!i.bought_at).reduce((a,i)=>a+(num(i.price)||0),0);
 return `<details class="${hh===n?"done":""}" data-ok="g:${esc(g)}"${ok("g:"+g)}><summary><h3>${esc(g)}</h3><span class="sm">${hh===n?"<b>All bought</b>":`<b>${hh}</b> of ${n} bought`}</span><span class="amt">${hh===n&&its.every(i=>i.paid!=null)?"":"~"}${money(hh===n?sub:rem)}<small>${hh===n?"spent":hh?"left":"total"}</small></span>${chev}<div class="pb" aria-hidden="true"><span style="width:${Math.round(hh/n*100)}%"></span></div></summary><div class="body" style="padding-block:0 8px">`+
 its.map(i=>{const bo=!!i.bought_at;if(!bo)left+=num(i.price)||0;const ed=ui.item[i.id];
-return `<div class="row${bo?" got":""}"><input class="tick" type="checkbox" data-item="${esc(i.id)}"${bo?" checked":""} aria-label="Bought ${esc(i.name)}"><div class="nm">${i.url?`<a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.name)}</a>`:`<b>${esc(i.name)}</b>`}<div class="meta2"><span class="tag ${i.keep?"keep":"use"}">${i.keep?"Keep":"Every build"}</span>${bo?`<span class="note">Bought · ${esc(okOwner(i.bought_as)||"Someone")} ${esc(when(i.bought_at))}</span>`:i.note?`<span class="note">${esc(i.note)}</span>`:""}<button class="btn sm" type="button" data-act="item-edit" data-iid="${esc(i.id)}">${ed==="full"?"Close":"Edit"}</button></div></div><div class="pr">${i.paid!=null?money(num(i.paid))+"<em>paid</em>":i.price!=null?"~"+money(num(i.price))+(i.price_est?"<em>est.</em>":""):"—"}</div>
-${ed==="paid"?`<div class="edit" data-iid="${esc(i.id)}"><div class="row2" style="margin:0;align-items:flex-end"><label class="f" style="flex:1 1 160px">Paid<input type="text" inputmode="decimal" data-if="paid" data-fk="ie:${esc(i.id)}:paid" value="${i.paid??""}" placeholder="$ what we paid"></label><button class="btn" type="button" data-act="item-close" data-iid="${esc(i.id)}">Skip</button></div></div>`:""}
+return `<div class="row${bo?" got":""}"><input class="tick" type="checkbox" data-item="${esc(i.id)}"${bo?" checked":""} aria-label="Bought ${esc(i.name)}"><div class="nm">${i.url?`<a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.name)}</a>`:`<b>${esc(i.name)}</b>`}<div class="meta2"><span class="tag ${i.keep?"keep":"use"}">${i.keep?"Keep":"Every build"}</span>${bo?`<span class="note">Bought · ${esc(okOwner(i.bought_as)||"Someone")} ${esc(when(i.bought_at))}</span>${(()=>{const mv=D.moves.filter(x=>x.item===i.id&&x.order_n===i.build&&x.stage==="buy").pop();return mv?(mv.member==="fund"?`<span class="tag use">Shop fund</span>`:!mv.settled?`<span class="flag owe">Fund owes ${esc((member(mv.member)||{}).name||"?")}</span>`:`<span class="tag use">Paid back</span>`):""})()}`:i.note?`<span class="note">${esc(i.note)}</span>`:""}<button class="btn sm" type="button" data-act="item-edit" data-iid="${esc(i.id)}">${ed==="full"?"Close":"Edit"}</button></div></div><div class="pr">${i.paid!=null?money(num(i.paid))+"<em>paid</em>":i.price!=null?"~"+money(num(i.price))+(i.price_est?"<em>est.</em>":""):"—"}</div>
+${ed==="paid"?`<div class="edit" data-iid="${esc(i.id)}"><div class="row2" style="margin:0;align-items:flex-end"><label class="f" style="flex:1 1 160px">Paid<input type="text" inputmode="decimal" data-if="paid" data-fk="ie:${esc(i.id)}:paid" value="${i.paid??""}" placeholder="$ what we paid"></label><label class="f" style="flex:1 1 120px">Paid from<select data-if="paid_from">${D.members.filter(m=>m.id==="fund"||(m.kind==="person"&&m.active)).sort((a,b)=>(b.id==="fund")-(a.id==="fund")).map(m=>`<option value="${esc(m.id)}"${i.paid_from===m.id?" selected":""}>${esc(m.name)}</option>`).join("")}</select></label><button class="btn" type="button" data-act="item-close" data-iid="${esc(i.id)}">Skip</button></div></div>`:""}
 ${ed==="full"?`<div class="edit" data-iid="${esc(i.id)}"><div class="fields">
 <label class="f">Paid<input type="text" inputmode="decimal" data-if="paid" data-fk="ie:${esc(i.id)}:paid" value="${i.paid??""}" placeholder="$ what we paid"></label>
 <label class="f">Store price<input type="text" inputmode="decimal" data-if="price" data-fk="ie:${esc(i.id)}:price" value="${i.price??""}"></label>
 <label class="f wide">Name<input type="text" data-if="name" data-fk="ie:${esc(i.id)}:name" maxlength="120" value="${esc(i.name)}"></label>
 <label class="f wide">Link<input type="text" inputmode="url" data-if="url" data-fk="ie:${esc(i.id)}:url" value="${esc(i.url)}" placeholder="https://"></label>
 <label class="f">Type<select data-if="keep"><option value="false"${i.keep?"":" selected"}>Every build</option><option value="true"${i.keep?" selected":""}>Keep</option></select></label>
+<label class="f">Order type<select data-if="type">${D.otypes.map(t=>`<option value="${esc(t.id)}"${i.type===t.id?" selected":""}>${esc(t.name)}</option>`).join("")}</select></label>
+<label class="f">In quotes<select data-if="base"><option value="false"${i.base?"":" selected"}>Supply (marked up)</option><option value="true"${i.base?" selected":""}>Base part (at cost)</option></select></label>
+<label class="f">Paid from<select data-if="paid_from">${D.members.filter(m=>m.id==="fund"||(m.kind==="person"&&(m.active||m.id===i.paid_from))).sort((a,b)=>(b.id==="fund")-(a.id==="fund")).map(m=>`<option value="${esc(m.id)}"${i.paid_from===m.id?" selected":""}>${esc(m.name)}</option>`).join("")}</select></label>
 </div><div class="row2"><button class="btn del" type="button" data-act="item-del" data-arm="Remove item" data-iid="${esc(i.id)}">Remove item</button></div></div>`:""}</div>`}).join("")+`</div></details>`}).join("");
+const bf=order(Number(conf("buy_for")||1));
+h+=`<div class="callout" style="margin:0 0 16px"><b>Buying for: ${esc(bf?olabel(bf):"Build #1")}</b>${bf&&bf.tracked?" · ticks move money on the Shop fund":" · not tracked on the Shop fund"}. <span class="note">To shop for a new order, open it on the Orders tab and tap Shop for this order.</span></div>`;
 h+=`<div class="sh"><h2>Shopping list</h2><span>${got} of ${cnt} bought</span></div>
 <div class="legend"><span><span class="tag keep">Keep</span>gear you buy once</span><span><span class="tag use">Every build</span>used up, buy again</span><span>Left to buy <b>~${money(left)}</b></span></div>
 <div class="group">${gl||'<div class="empty">Nothing on the list yet.</div>'}</div>
@@ -620,6 +699,257 @@ h+=l.length?l.map(refRow).join(""):`<div class="empty">${k==="question"?"No open
 h+=`</div>`}
 $("t-ref").innerHTML=h};
 
+/* ---------- Orders (007, 12/6/2026): quotes in 4 steps, modular split, shop fund ---------- */
+const OSTAT={quote:"Quoted",deposit:"Deposit in",build:"In build",sold:"Sold",cancelled:"Cancelled"};
+const OSTEPS=["What","Cost","Handling","Price"];
+const TAKEOFFS=[["parts","Parts (base part, supplies, extra lines)"],["fee","Payment fees"],["pack","Box and packing, when shipped"]];
+const c2=x=>Math.round((Number(x)||0)*100);              // dollars → whole cents
+const r2=x=>Math.round((Number(x)||0)*100+1e-7)/100;      // round to cents
+const m2=v=>v==null?"—":(v<0?"−":"")+"$"+Math.abs(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const m0=v=>v==null?"—":money(v);
+const sumc=l=>l.reduce((a,x)=>a+(Number(x.cost)||0),0);
+const conf=k=>(D.conf||{})[k];
+const takeoffs=()=>{try{const t=JSON.parse(conf("q_takeoffs")||"[]");return Array.isArray(t)?t:[]}catch(e){return["parts","fee","pack"]}};
+const order=n=>D.builds.find(b=>b.n===n);
+const olabel=o=>o.label||("Order #"+o.n);
+const otype=id=>D.otypes.find(t=>t.id===id);
+const pay=id=>D.pays.find(x=>x.id===id);
+const member=id=>D.members.find(m=>m.id===id);
+const mcol=id=>(member(id)||{}).color||"#B3E8F4";
+const isClosed=o=>o.status==="sold"||o.status==="cancelled";
+
+/* The math, in one place (plan "Math, fixed", 12/6/2026).
+   Fee = fee % × (price + shipping + tax) + flat fee. Markup and Hourly are grossed up so the
+   team still nets its target after the fee: (target + flat + fee% × shipping) / (1 − fee% × (1 + tax)),
+   rounded to whole dollars. Profit = price − what comes off (parts, fee, packing). Split by
+   shares in whole cents, rounded down; the leftover cent goes to the shop fund. */
+const calc=o=>{
+const parts=o.parts||[],adds=o.addons||[];
+const base=sumc(parts.filter(x=>x.base)),sup=sumc(parts.filter(x=>!x.base))+sumc(adds),cost=r2(base+sup);
+const pm=pay(o.pay)||{pct:0,flat:0,name:"Cash"},f=Number(pm.pct)/100,fl=Number(pm.flat);
+const t=o.tax_on?Number(o.tax_pct)/100:0,ship=o.ship?Number(o.ship_cost):0,pack=o.ship?Number(o.pack_cost):0;
+const tk=takeoffs(),hours=Number(o.hours)||0,rate=Number(o.rate)||0,mk=Number(o.markup_pct)/100;
+const gross=target=>Math.round((target+fl+f*ship)/(1-f*(1+t)));
+const prices={markup:gross(base+sup*(1+mk)+(tk.includes("pack")?pack:0)),hourly:gross(cost+hours*rate+(tk.includes("pack")?pack:0)),market:o.market!=null?Number(o.market):null};
+const at=P=>{if(P==null)return null;const tax=r2(P*t),fee=r2(f*(P+ship+tax)+(P>0?fl:0));
+const off=(tk.includes("parts")?cost:0)+(tk.includes("fee")?fee:0)+(tk.includes("pack")?pack:0);
+const profit=r2(P-off),sh=splitOf(o,profit);
+return{price:P,tax,fee,ship,pack,profit,bill:r2(P+ship+tax),shares:sh,each:sh.filter(s=>s.member!=="fund").reduce((a,s)=>Math.min(a,s.amount),Infinity)}};
+return{base,sup,cost,pm,f,fl,t,ship,pack,tk,hours,rate,mk,prices,at}};
+const splitMembers=o=>{const ov=o.split&&typeof o.split==="object"?o.split:null;
+const l=D.members.filter(m=>ov?(m.id in ov)||m.id==="fund":m.active).map(m=>({id:m.id,name:m.name,color:m.color,kind:m.kind,shares:ov?Number(ov[m.id]??0):Number(m.shares)}));
+if(!l.some(m=>m.id==="fund"))l.push({id:"fund",name:"Shop fund",color:"#FFD23F",kind:"fund",shares:0});return l};
+const splitOf=(o,profit)=>{const l=splitMembers(o),tot=l.reduce((a,m)=>a+m.shares,0),cents=c2(profit);
+if(cents<=0||tot<=0)return l.map(m=>({member:m.id,name:m.name,color:m.color,amount:m.id==="fund"?r2(profit):0}));
+let given=0;const out=l.map(m=>{if(m.id==="fund")return null;const a=Math.floor(cents*m.shares/tot);given+=a;return{member:m.id,name:m.name,color:m.color,amount:a/100}}).filter(Boolean);
+const fm=l.find(m=>m.id==="fund");out.push({member:"fund",name:fm.name,color:fm.color,amount:(cents-given)/100});return out};
+const chosen=o=>{const k=calc(o);return o.ask!=null?k.at(Number(o.ask)):null};
+
+/* shop fund */
+const fundBal=()=>D.moves.reduce((a,x)=>a+(x.kind==="part"&&!x.settled?0:c2(x.amount)),0)/100;
+const taxHeld=()=>-D.moves.filter(x=>x.kind==="tax"&&!x.settled).reduce((a,x)=>a+c2(x.amount),0)/100;
+const owes=()=>D.moves.filter(x=>x.kind==="part"&&!x.settled&&x.member!=="fund");
+const owedBy=()=>{const m=new Map();for(const x of owes())m.set(x.member,(m.get(x.member)||0)-c2(x.amount));return[...m].map(([k,v])=>[k,v/100])};
+
+const oui={view:load("squier-oview")||"list",n:null,step:1,newq:false,addAdd:false,addPart:false,splitEd:false,adj:false,tset:{},addT:false,addM:"",addP:false};
+const oseg=()=>`<div class="oseg" role="group" aria-label="Orders views">${[["list","Orders"],["fund","Shop fund"],["set","Settings"]].map(([k,l])=>`<button type="button" data-oact="view" data-v="${k}" aria-pressed="${oui.view===k&&!oui.n}">${l}</button>`).join("")}</div>`;
+const ostat=s=>`<span class="ostat os-${esc(s)}">${esc(OSTAT[s]||s)}</span>`;
+const exRate=()=>`<span class="ex">example</span>`;
+
+const orow=o=>{const ty=otype(o.kind),r=chosen(o);
+const sub=[ty?ty.name:"",o.ask!=null?(o.method==="custom"?"typed":o.method)+" "+m0(Number(o.ask)):"no price yet",r&&o.tracked?"profit "+m2(r.profit):"",!o.tracked?"not tracked":""].filter(Boolean).join(" · ");
+return `<div class="lrow" role="button" tabindex="0" data-oact="open" data-n="${o.n}"><span class="t">${esc(olabel(o))}</span><span class="s">${esc(sub)}</span><span class="r">${ostat(o.status)}</span></div>`};
+
+const renderOrderList=()=>{let h=oseg();
+const open=D.builds.filter(o=>!isClosed(o)).sort((a,b)=>b.n-a.n),sold=D.builds.filter(o=>o.status==="sold").sort((a,b)=>b.n-a.n),gone=D.builds.filter(o=>o.status==="cancelled");
+h+=sec("h-ord","Orders",`<button class="btn sm pri" type="button" data-oact="newq">+ New quote</button>`,
+(oui.newq?`<div class="group body" style="margin-bottom:12px"><div class="fields"><label class="f wide">Quote name<input type="text" data-fk="oq:l" data-draft maxlength="60" placeholder="Like Commission 2. No customer names."></label>
+<label class="f wide">Order type<select data-fk="oq:t">${D.otypes.filter(t=>t.active).map(t=>`<option value="${esc(t.id)}">${esc(t.name)}</option>`).join("")}</select></label></div>
+<div class="row2"><button class="btn pri" type="button" data-oact="create">Start the quote</button><button class="btn" type="button" data-oact="newq-x">Cancel</button></div></div>`:"")+
+`<div class="group">${open.length?open.map(orow).join(""):'<div class="empty">No open orders. Tap + New quote.</div>'}</div><p class="hint" style="margin-top:8px">Status runs Quoted → Deposit in → In build → Sold.</p>`);
+if(sold.length)h+=sec("h-gr","Sold",plural(sold.length,"order"),`<div class="group">${sold.map(orow).join("")}</div>`);
+/* money in, from sold orders */
+const tot=new Map();let sales=0;for(const o of sold){if(!o.tracked||!o.result)continue;sales+=c2(o.result.price);for(const s of o.result.shares||[])tot.set(s.member,(tot.get(s.member)||0)+c2(s.amount))}
+const ml=D.members.filter(m=>m.active||tot.has(m.id));
+h+=sec("h-ye","Money in",`Sold so far ${m2(sales/100)}`,`<div class="shares" style="padding:0">${ml.map(m=>`<div style="--mc:${esc(m.color)}"><small>${esc(m.name)}</small><b>${m2((tot.get(m.id)||0)/100)}</b></div>`).join("")}</div><p class="hint" style="margin-top:8px">Counts tracked orders marked Sold. Build #1 isn't tracked.</p>`);
+if(gone.length)h+=`<details class="mini" data-ok="o:gone"${ok("o:gone")}><summary>Cancelled (${gone.length})</summary><div class="group">${gone.map(orow).join("")}</div></details>`;
+return h};
+
+/* ---- one quote ---- */
+const stepper=()=>`<ol class="stepper">${OSTEPS.map((s,i)=>`<li><button type="button" data-oact="step" data-s="${i+1}" class="${i+1<oui.step?"past":""}"${i+1===oui.step?' aria-current="step"':""}><i></i>${i+1} ${s}</button></li>`).join("")}</ol>`;
+const lineRows=(l,key,ro)=>l.map((x,i)=>`<div class="ln part"><span class="nmx">${esc(x.name)}<small>${x.base?"Base part · at cost, no markup":key==="addons"?"Extra line · this order only":"Supply · used up"}</small></span>${ro?`<span class="v">${m2(Number(x.cost))}</span>`:`<input type="text" inputmode="decimal" aria-label="Cost of ${esc(x.name)}" data-oline="${key}:${i}" value="${Number(x.cost).toFixed(2)}"><button class="btn x" type="button" data-oact="ldel" data-k="${key}" data-i="${i}" data-arm aria-label="Remove ${esc(x.name)}">✕</button>`}</div>`).join("");
+const addLineForm=key=>`<div class="body" style="border-top:1px solid var(--line)"><div class="fields"><label class="f wide">What<input type="text" data-fk="ol:${key}:n" data-draft maxlength="120" placeholder="Any part, art or service"></label><label class="f">Cost<input type="text" inputmode="decimal" data-fk="ol:${key}:c" data-draft placeholder="$"></label></div><div class="row2"><button class="btn pri" type="button" data-oact="ladd" data-k="${key}">Add</button><button class="btn" type="button" data-oact="ladd-x" data-k="${key}">Cancel</button></div></div>`;
+
+const step1=(o,ro)=>{const ty=D.otypes.filter(t=>t.active||t.id===o.kind);
+const guitars=D.jobs.filter(j=>j.track==="Build");
+return `<label class="f" style="margin-bottom:16px">Quote name<input type="text" data-of="label" maxlength="60" value="${esc(o.label)}" placeholder="Order #${o.n}"><span class="note" style="font-size:12px">A short label. No customer names or numbers.</span></label>`+
+sec("h-ord","Order type","",ty.map(t=>{const parts=D.items.filter(i=>i.type===t.id&&!i.keep);return `<button type="button" class="pick" data-oact="kind" data-v="${esc(t.id)}" aria-pressed="${o.kind===t.id}"${ro?" disabled":""}><b>${esc(t.name)}</b><small>${parts.some(i=>i.base)?"Base part + ":""}${plural(parts.filter(i=>!i.base).length,"supply")} · ${Number(t.hours)} h · market ${m0(num(t.market_low))}–${m0(num(t.market_high))}</small></button>`}).join("")+`<p class="hint">Changing the type reloads its parts list. New types live in Settings.</p>`)+
+sec("h-lb","Add-ons","",`<div class="group">${lineRows(o.addons||[],"addons",ro)||'<div class="empty">No extra lines.</div>'}${!ro?(oui.addAdd?addLineForm("addons"):`<button class="btn" type="button" data-oact="ladd-open" data-k="addons" style="width:100%;border:0;border-top:1px solid var(--line);border-radius:0;color:var(--blue)">+ Extra line</button>`):""}</div>`)+
+(guitars.length?`<label class="f">Linked guitar (Jobs tab)<select data-of="job"><option value="">None</option>${guitars.map(j=>`<option value="${esc(j.id)}"${o.job===j.id?" selected":""}>${esc(j.title)}</option>`).join("")}</select></label>`:"")};
+
+const step2=(o,ro)=>{const k=calc(o);
+return `<p class="hint">Filled from the ${esc((otype(o.kind)||{}).name||"order")} type: what we paid, else the store price on the Supplies tab. Edit any line for this order only. Keep gear isn't charged.</p>`+
+sec("h-ord","Parts","",`<div class="group">${lineRows(o.parts||[],"parts",ro)||'<div class="empty">No parts on this type yet. Tag Supplies items to it, or add a line.</div>'}${lineRows(o.addons||[],"addons",ro)}
+${!ro?(oui.addPart?addLineForm("addons"):`<button class="btn" type="button" data-oact="ladd-open" data-k="part" style="width:100%;border:0;border-top:1px solid var(--line);border-radius:0;color:var(--blue)">+ Add a part for this order</button>`):""}
+<div class="ln tot"><span>Cost to make</span><span class="v disp">${m2(k.cost)}</span></div></div>${!ro?`<div class="row2" style="margin-top:8px"><button class="btn sm" type="button" data-oact="refresh" data-arm>Reload parts from Supplies</button></div>`:""}`)};
+
+const step3=(o,ro)=>{const k=calc(o),pm=k.pm;
+return sec("h-lb","Time","",`<div class="group"><div class="ln"><span class="nmx" style="color:var(--ink)"><b>Hours</b><small>× $${Number(o.rate)}/h = ${m2(r2(k.hours*k.rate))} · sets the Hourly price only</small></span>${ro?`<b>${k.hours}</b>`:`<span class="stepn"><button type="button" data-oact="hrs" data-d="-1" aria-label="Fewer hours">−</button><input type="text" inputmode="decimal" data-of="hours" aria-label="Hours" value="${Number(o.hours)}"><button type="button" data-oact="hrs" data-d="1" aria-label="More hours">+</button></span>`}</div>
+<div class="ln"><span>Hourly rate for this order ${exRate()}</span>${ro?`<b>$${Number(o.rate)}</b>`:`<input type="text" inputmode="decimal" data-of="rate" aria-label="Hourly rate" value="${Number(o.rate)}">`}</div></div><p class="hint" style="margin-top:8px">Time isn't a cash cost. The team is paid through the split.</p>`)+
+sec("h-lb","How they pay","",`<div class="chips">${D.pays.filter(x=>x.active||x.id===o.pay).map(x=>`<button type="button" class="chip" data-oact="pay" data-v="${esc(x.id)}" aria-pressed="${o.pay===x.id}"${ro?" disabled":""}>${esc(x.name)}</button>`).join("")}</div><p class="hint" style="margin-top:8px">${esc(pm.name||"")}: ${Number(pm.pct||0)}%${Number(pm.flat)?" + "+m2(Number(pm.flat)):""} on the whole bill (price, shipping and tax). Rates live in Settings.</p>`)+
+sec("h-lb","Pickup or ship","",`<div class="group"><div class="ln"><span class="nmx" style="color:var(--ink)"><b>${o.ship?"Ship it":"Local pickup"}</b><small>${o.ship?"Buyer pays the carrier rate; box and packing come off profit":"No shipping"}</small></span>${ro?"":`<button class="btn sm" type="button" data-oact="ship">${o.ship?"Make it pickup":"Ship it"}</button>`}</div>
+${o.ship?`<div class="ln"><span>Shipping (buyer pays)</span>${ro?`<b>${m2(k.ship)}</b>`:`<input type="text" inputmode="decimal" data-of="ship_cost" aria-label="Shipping" value="${Number(o.ship_cost).toFixed(2)}">`}</div><div class="ln"><span>Box and packing</span>${ro?`<b>${m2(k.pack)}</b>`:`<input type="text" inputmode="decimal" data-of="pack_cost" aria-label="Box and packing" value="${Number(o.pack_cost).toFixed(2)}">`}</div>`:""}</div>`)+
+sec("h-lb","Sales tax","",`<div class="group"><div class="ln"><span class="nmx" style="color:var(--ink)"><b>${o.tax_on?"Collect "+Number(o.tax_pct)+"%":"Not collected"}</b><small>Buyer pays it · not profit · held for Texas</small></span>${ro?"":`<button class="btn sm" type="button" data-oact="tax">${o.tax_on?"Turn off":"Turn on"}</button>`}</div>${o.tax_on?`<div class="ln"><span>Rate %</span>${ro?`<b>${Number(o.tax_pct)}%</b>`:`<input type="text" inputmode="decimal" data-of="tax_pct" aria-label="Tax rate" value="${Number(o.tax_pct)}">`}</div>`:""}</div>`)};
+
+const step4=(o,ro)=>{const k=calc(o),ty=otype(o.kind)||{},P=k.prices,pfl=r=>r?`<span class="pf${r.profit<0?" neg":""}">Profit ${m2(r.profit)}${r.profit>0&&isFinite(r.each)?" · "+m2(r.each)+" a share":""}</span>`:"";
+const card=(m,title,sub)=>{const v=P[m],r=k.at(v),on=o.method===m;return `<button type="button" class="pick pz" data-oact="price" data-m="${m}" data-v="${v??""}" aria-pressed="${on}"${ro||v==null?" disabled":""}><span class="top2"><b>${title}${on?" · picked":""}</b><span class="big">${v==null?"—":m0(v)}</span></span><small>${sub}</small>${pfl(r)}</button>`};
+const cur=chosen(o),dep=o.deposit!=null?Number(o.deposit):null;
+let h=sec("h-ye","Pick a price","",`<p class="hint">Cost ${m2(k.cost)} · ${k.hours} h · ${esc(k.pm.name||"")} · ${o.ship?"shipped":"pickup"}. Markup and Hourly already include the fee.</p>`+
+card("markup","Cost + markup",`Base ${m2(k.base)} at cost + supplies ${m2(k.sup)} × ${r2(1+k.mk)} (${Number(o.markup_pct)}% markup)`)+
+card("hourly","Hourly rate",`Cost ${m2(k.cost)} + ${k.hours} h × $${Number(o.rate)}`)+
+card("market","Market",`${esc(ty.name||"")} range ${m0(num(ty.market_low))}–${m0(num(ty.market_high))} · the fee comes out`)+
+(ro?"":`<label class="f">Market price for this order<input type="text" inputmode="decimal" data-of="market" value="${o.market??""}" placeholder="$ from the range above"></label>
+<label class="f" style="margin-top:12px">Or type a price<input type="text" inputmode="decimal" data-fk="op:custom" value="${o.method==="custom"?Number(o.ask):""}" placeholder="$"></label><div class="row2"><button class="btn" type="button" data-oact="custom">Use this price</button></div>`));
+if(cur){const sh=cur.shares;
+h+=sec("h-lb","The buyer's bill","",`<div class="group"><div class="ln"><span>Price</span><b>${m2(cur.price)}</b></div>${cur.ship?`<div class="ln"><span>Shipping</span><b>${m2(cur.ship)}</b></div>`:""}${o.tax_on?`<div class="ln"><span>Sales tax ${Number(o.tax_pct)}%</span><b>${m2(cur.tax)}</b></div>`:""}
+<div class="ln tot"><span>Buyer pays</span><b>${m2(cur.bill)}</b></div>
+<div class="ln"><span class="nmx">Deposit<small>Covers the parts (${m2(k.cost)})${dep!=null&&o.tracked?" · rest "+m2(r2(cur.bill-dep)):""}</small></span>${ro||o.status!=="quote"?`<b>${m2(dep)}</b>`:`<input type="text" inputmode="decimal" data-of="deposit" aria-label="Deposit" value="${dep!=null?dep.toFixed(2):""}" placeholder="${k.cost.toFixed(2)}">`}</div></div>`);
+h+=sec("h-gr",`Where the ${m0(cur.price)} goes`,"",`<div class="group">${k.tk.includes("parts")?`<div class="ln"><span>Parts</span><b>−${m2(k.cost)}</b></div>`:""}${k.tk.includes("fee")&&cur.fee?`<div class="ln"><span>${esc(k.pm.name)} fee on ${m2(cur.bill)}</span><b>−${m2(cur.fee)}</b></div>`:""}${k.tk.includes("pack")&&cur.pack?`<div class="ln"><span>Box and packing</span><b>−${m2(cur.pack)}</b></div>`:""}
+<div class="ln tot"><span>Profit to split</span><span class="v disp" style="color:var(--t-${cur.profit<0?"re":"gr"})">${m2(cur.profit)}</span></div>
+<div class="shares">${sh.map(s=>`<div style="--mc:${esc(s.color)}"><small>${esc(s.name)}</small><b>${m2(s.amount)}</b></div>`).join("")}</div>
+<p class="note" style="padding:0 16px 12px;font-size:12px;margin:0">${cur.profit<=0?"No profit to split: the shop fund takes the loss. ":""}${o.split?"Split differently for this order. ":"Shares from Settings. "}The shop fund gets the leftover cent. The parts money goes back to the shop fund, which paid for them.</p>
+${ro?"":`<button class="btn" type="button" data-oact="split-ed" style="margin:0 16px 16px;width:calc(100% - 32px);color:var(--blue);border-color:var(--lb)">${oui.splitEd?"Close":"Split this order differently"}</button>`}
+${oui.splitEd&&!ro?`<div class="body" style="border-top:1px solid var(--line)">${splitMembers(o).map(m=>`<div class="ln"><span>${esc(m.name)}</span><input type="text" inputmode="decimal" aria-label="Shares for ${esc(m.name)}" data-osplit="${esc(m.id)}" value="${m.shares}"></div>`).join("")}${D.members.filter(m=>!splitMembers(o).some(x=>x.id===m.id)).map(m=>`<div class="ln"><span>${esc(m.name)} (not in this split)</span><button class="btn sm" type="button" data-oact="split-add" data-m="${esc(m.id)}">Add</button></div>`).join("")}
+<div class="row2"><button class="btn pri" type="button" data-oact="split-save">Save this split</button>${o.split?`<button class="btn" type="button" data-oact="split-reset">Back to the usual split</button>`:""}</div></div>`:""}</div>`)}
+else h+=`<p class="hint">Pick a price to see the bill and the split.</p>`;
+return h};
+
+const qbar=(o,cur)=>{const b=[];
+if(o.status==="quote")b.push(`<button class="btn go" type="button" data-oact="st" data-v="deposit"${cur?"":" disabled"}>Deposit in</button>`);
+if(o.status==="deposit")b.push(`<button class="btn go" type="button" data-oact="st" data-v="build">Start the build</button>`);
+if(["quote","deposit","build"].includes(o.status))b.push(`<button class="btn go" type="button" data-oact="st" data-v="sold" data-arm${cur?"":" disabled"}>Mark sold${cur?" at "+m0(cur.price):""}</button>`);
+if(o.status==="deposit")b.push(`<button class="btn" type="button" data-oact="st" data-v="quote" data-arm>Back to Quoted</button>`);
+if(o.status==="build")b.push(`<button class="btn" type="button" data-oact="st" data-v="deposit">Back to Deposit in</button>`);
+if(o.status==="sold")b.push(`<button class="btn" type="button" data-oact="st" data-v="build" data-arm>Undo sold</button>`);
+if(["quote","deposit","build"].includes(o.status))b.push(`<button class="btn del" type="button" data-oact="st" data-v="cancelled" data-arm>Cancel order</button>`);
+if(o.status==="cancelled")b.push(`<button class="btn" type="button" data-oact="st" data-v="quote">Reopen as a quote</button>`);
+if(o.tracked&&["deposit","build"].includes(o.status)&&conf("buy_for")!==String(o.n))b.push(`<button class="btn" type="button" data-oact="shop" data-arm>Shop for this order</button>`);
+return b.join("")};
+
+const renderQuote=o=>{const ty=otype(o.kind)||{},ro=isClosed(o),cur=chosen(o);
+let h=`<div class="row2" style="margin:0 0 12px"><button class="btn sm" type="button" data-oact="back">‹ All orders</button></div>
+<div class="qhead"><small>${esc(ty.name||"")} · Order #${o.n}${o.tracked?"":" · not tracked"}</small><h2>${esc(olabel(o))}</h2><div class="row2">${ostat(o.status)}${ro?`<span class="note" style="color:#d5dadd">Closed: step it back to change it.</span>`:""}</div></div>`+stepper();
+h+=[step1,step2,step3,step4][oui.step-1](o,ro);
+h+=`<div class="qbar">${oui.step>1?`<button class="btn" type="button" data-oact="step" data-s="${oui.step-1}">Back</button>`:"<span></span>"}${oui.step<4?`<button class="btn pri" type="button" data-oact="step" data-s="${oui.step+1}">Next: ${OSTEPS[oui.step]}</button>`:"<span></span>"}</div>`;
+h+=`<div class="callout"><b>Status: ${esc(OSTAT[o.status])}.</b> ${o.status==="quote"?"When the buyer says yes and pays the deposit, tap Deposit in.":o.status==="sold"?`Sold for ${m2(Number(o.sold))}. The money is on the Shop fund.`:o.status==="cancelled"?"Cancelled. Any deposit stays on the Shop fund; refund it there if needed.":"Tap Mark sold when it's paid in full."}<div class="qbar" style="margin-top:8px">${qbar(o,cur)}</div></div>`;
+return h};
+
+/* ---- shop fund ---- */
+const renderFund=()=>{const bal=fundBal(),tx=taxHeld(),ow=owedBy();
+let h=oseg()+`<div class="bigbal"><div><small>Shop fund</small><b>${m2(bal)}</b></div><div><small>Sales tax held</small><b>${m2(tx)}</b></div><div><small>Fund owes people</small><b>${m2(ow.reduce((a,[,v])=>a+v,0))}</b></div></div>`;
+if(owes().length)h+=sec("h-ye","Fund owes","",`<div class="group">${owes().map(x=>`<div class="ln"><span class="nmx" style="color:var(--ink)"><b>${esc((member(x.member)||{}).name||"?")} · ${m2(-Number(x.amount))}</b><small>${esc(x.note)} · ${x.order_n?esc(olabel(order(x.order_n)||{n:x.order_n})):""} · ${esc(when(x.at))}</small></span><button class="btn sm go" type="button" data-oact="payback" data-id="${esc(x.id)}">Paid back</button></div>`).join("")}</div>`);
+const held=D.moves.filter(x=>x.kind==="tax"&&!x.settled);
+if(held.length)h+=sec("h-re","Sales tax held","",`<div class="group">${held.map(x=>`<div class="ln"><span class="nmx" style="color:var(--ink)"><b>${m2(-Number(x.amount))}</b><small>${esc(olabel(order(x.order_n)||{n:x.order_n}))} · owed to Texas, not ours</small></span><button class="btn sm" type="button" data-oact="taxpaid" data-id="${esc(x.id)}" data-arm>Paid to Texas</button></div>`).join("")}</div>`);
+const KN={deposit:"Deposit in",payment:"Paid by buyer",part:"Part",fee:"Fee",ship:"Shipping label",pack:"Box and packing",tax:"Sales tax set aside",split:"Split paid",adjust:"By hand"};
+const lines=D.moves.slice().reverse().map(x=>{const pend=x.kind==="part"&&!x.settled,who=member(x.member);
+const sub=[KN[x.kind]||x.kind,x.kind==="part"?(x.member==="fund"?"paid from Shop fund":pend?"paid by "+(who?who.name:"?")+" · fund owes":"paid by "+(who?who.name:"?")+" · paid back "+md((x.settled_at||"").slice(0,10))):"",x.order_n?olabel(order(x.order_n)||{n:x.order_n}):"",when(x.at),x.as_name?"by "+x.as_name:""].filter(Boolean).join(" · ");
+const und=x.kind==="part"&&x.member!=="fund"&&x.settled?`<button class="btn sm" type="button" data-oact="unpay" data-id="${esc(x.id)}" data-arm>Undo paid back</button>`:x.kind==="tax"&&x.settled?`<button class="btn sm" type="button" data-oact="untax" data-id="${esc(x.id)}" data-arm>Undo tax paid</button>`:x.kind==="adjust"?`<button class="btn x" type="button" data-oact="mdel" data-id="${esc(x.id)}" data-arm aria-label="Remove">✕</button>`:"";
+return `<div class="ln"><span class="nmx" style="color:var(--ink)">${esc(x.note||KN[x.kind])}<small>${esc(sub)}</small></span><span style="display:flex;gap:8px;align-items:center">${und}<b class="${Number(x.amount)>0?"amtp":"amtn"}"${pend?' style="opacity:.6"':""}>${Number(x.amount)>0?"+":""}${m2(Number(x.amount))}</b></span></div>`}).join("");
+h+=sec("h-ye","In and out",`<button class="btn sm" type="button" data-oact="adj">${oui.adj?"Close":"+ Money in or out"}</button>`,
+(oui.adj?`<div class="group body" style="margin-bottom:12px"><div class="fields"><label class="f">In or out<select data-fk="fa:d"><option value="in">Money in</option><option value="out">Money out</option></select></label><label class="f">Amount<input type="text" inputmode="decimal" data-fk="fa:a" data-draft placeholder="$"></label><label class="f wide">What for<input type="text" data-fk="fa:n" data-draft maxlength="180" placeholder="Like Brandon put in cash, or a can of clear"></label></div><div class="row2"><button class="btn pri" type="button" data-oact="adj-save">Add</button></div></div>`:"")+
+`<div class="group">${lines||'<div class="empty">Nothing yet. The fund starts at $0 with build #2. Deposits, parts and sales show here.</div>'}</div><p class="hint" style="margin-top:8px">Newest first. Parts a person paid for count once the fund pays them back.</p>`);
+return h};
+
+/* ---- settings ---- */
+const renderOset=()=>{let h=oseg()+`<p class="hint">Everyone can change these. New quotes start from them; a saved quote keeps its own numbers.</p>`;
+h+=sec("h-ord","Order types",`<button class="btn sm" type="button" data-oact="t-new">+ New type</button>`,(oui.addT?`<div class="group body" style="margin-bottom:12px"><label class="f">Name<input type="text" data-fk="ot:n" data-draft maxlength="60" placeholder="Like Body refinish"></label><div class="row2"><button class="btn pri" type="button" data-oact="t-add">Add type</button><button class="btn" type="button" data-oact="t-new">Cancel</button></div></div>`:"")+
+`<div class="group">${D.otypes.map(t=>{const parts=D.items.filter(i=>i.type===t.id&&!i.keep),ed=oui.tset[t.id];
+return `<div class="mem${t.active?"":" off"}" style="--mc:var(--c-or)"><span class="nmx"><b>${esc(t.name)}</b><small>Parts: ${parts.length?esc(parts.map(i=>i.name).slice(0,3).join(", "))+(parts.length>3?" +"+(parts.length-3):""):"none tagged yet (Supplies tab)"} · ${Number(t.hours)} h · market ${m0(num(t.market_low))}–${m0(num(t.market_high))}${t.active?"":" · off"}</small></span><button class="btn sm" type="button" data-oact="t-ed" data-id="${esc(t.id)}">${ed?"Close":"Edit"}</button></div>
+${ed?`<div class="body edit" data-tid="${esc(t.id)}"><div class="fields"><label class="f wide">Name<input type="text" data-otf="name" maxlength="60" value="${esc(t.name)}"></label><label class="f">Default hours<input type="text" inputmode="decimal" data-otf="hours" value="${Number(t.hours)}"></label><label class="f">Market low<input type="text" inputmode="decimal" data-otf="market_low" value="${t.market_low??""}"></label><label class="f">Market high<input type="text" inputmode="decimal" data-otf="market_high" value="${t.market_high??""}"></label></div><div class="row2"><button class="btn sm" type="button" data-oact="t-on" data-id="${esc(t.id)}" data-v="${!t.active}">${t.active?"Turn off":"Turn on"}</button></div><p class="note" style="font-size:12px">Its parts list is the Supplies items tagged to it (Edit an item → Order type).</p></div>`:""}`}).join("")}</div>`);
+h+=sec("h-ye","Pricing","",`<div class="group"><div class="ln"><span>Hourly rate ${exRate()}</span><input type="text" inputmode="decimal" data-cf="q_rate" aria-label="Hourly rate" value="${esc(conf("q_rate")??"")}"></div>
+<div class="ln"><span>Markup on supplies % ${exRate()}</span><input type="text" inputmode="decimal" data-cf="q_markup" aria-label="Markup" value="${esc(conf("q_markup")??"")}"></div>
+<div class="ln"><span>Base part</span><b>At cost</b></div><div class="ln"><span>Deposit</span><b>Covers the parts</b></div>
+<div class="ln"><span class="nmx">Sales tax on local sales<small>${conf("q_tax_on")==="true"?"On for new quotes":"Off for new quotes (12/6/2026)"}</small></span><button class="btn sm" type="button" data-oact="taxdef">${conf("q_tax_on")==="true"?"Turn off":"Turn on"}</button></div>
+<div class="ln"><span>Sales tax rate % <span class="ex">Corpus Christi 8.25</span></span><input type="text" inputmode="decimal" data-cf="q_tax_pct" aria-label="Tax rate" value="${esc(conf("q_tax_pct")??"")}"></div></div>`);
+h+=sec("h-lb","Fees",`<button class="btn sm" type="button" data-oact="p-new">+ Add</button>`,(oui.addP?`<div class="group body" style="margin-bottom:12px"><label class="f">Name<input type="text" data-fk="op:n" data-draft maxlength="40" placeholder="Like Cash App"></label><div class="row2"><button class="btn pri" type="button" data-oact="p-add">Add</button><button class="btn" type="button" data-oact="p-new">Cancel</button></div></div>`:"")+
+`<div class="group">${D.pays.map(x=>`<div class="body${x.active?"":" off"}" style="border-top:1px solid var(--line);padding:12px 16px" data-pid="${esc(x.id)}"><input type="text" data-pf="name" maxlength="40" value="${esc(x.name)}" aria-label="Name" style="width:100%;font-weight:800"><div style="display:flex;align-items:center;gap:8px;margin-top:8px;font-size:14px;color:var(--muted)"><input type="text" inputmode="decimal" data-pf="pct" value="${Number(x.pct)}" aria-label="${esc(x.name)} fee %" style="width:72px;text-align:right">%<span>+ $</span><input type="text" inputmode="decimal" data-pf="flat" value="${Number(x.flat).toFixed(2)}" aria-label="${esc(x.name)} flat fee" style="width:72px;text-align:right"><span style="flex:1"></span><button class="btn sm" type="button" data-oact="p-on" data-id="${esc(x.id)}" data-v="${!x.active}">${x.active?"Turn off":"Turn on"}</button></div></div>`).join("")}</div><p class="hint" style="margin-top:8px">Rates as published 12/6/2026. Check them when a platform changes its fees.</p>`);
+const tot=D.members.filter(m=>m.active).reduce((a,m)=>a+Number(m.shares),0);
+h+=sec("h-gr","Split",`<span style="display:flex;gap:8px"><button class="btn sm" type="button" data-oact="m-new" data-v="person">+ Person</button><button class="btn sm" type="button" data-oact="m-new" data-v="fund">+ Fund</button></span>`,
+(oui.addM?`<div class="group body" style="margin-bottom:12px"><label class="f">${oui.addM==="fund"?"Fund name":"Name"}<input type="text" data-fk="om:n" data-draft maxlength="40"></label><div class="row2"><button class="btn pri" type="button" data-oact="m-add">Add with 1 share</button><button class="btn" type="button" data-oact="m-new" data-v="">Cancel</button></div></div>`:"")+
+`<div class="group">${D.members.map(m=>`<div class="mem${m.active?"":" off"}" style="--mc:${esc(m.color)}"><span class="dot"></span><span class="nmx"><b>${esc(m.name)}</b><small>${m.active?(tot?Math.round(Number(m.shares)/tot*1000)/10+"% now":"0%"):"taken out"}${m.id==="fund"?" · pays for supplies · gets the leftover cent":m.kind==="fund"?" · a fund":""}</small></span>${m.active?`<span class="stepn"><button type="button" data-oact="m-sh" data-id="${esc(m.id)}" data-d="-1" aria-label="One less share for ${esc(m.name)}">−</button><b style="min-width:24px;text-align:center">${Number(m.shares)}</b><button type="button" data-oact="m-sh" data-id="${esc(m.id)}" data-d="1" aria-label="One more share for ${esc(m.name)}">+</button></span>`:""}${m.id!=="fund"?`<button class="btn sm${m.active?" del":""}" type="button" data-oact="m-on" data-id="${esc(m.id)}" data-v="${!m.active}"${m.active?" data-arm":""}>${m.active?"Take out":"Add back"}</button>`:""}</div>`).join("")}</div>
+<div class="group body" style="margin-top:12px"><b>Comes off before the split</b>${TAKEOFFS.map(([k,l])=>`<label style="display:flex;align-items:center;gap:12px;min-height:48px;font-size:14px"><input class="tick" type="checkbox" data-tko="${k}"${takeoffs().includes(k)?" checked":""}>${l}</label>`).join("")}</div>
+<p class="hint" style="margin-top:8px">Profit after costs, split by shares (Tristan 12/6/2026). Any one order can be split differently from its step 4.</p>`);
+return h};
+
+const renderOrders=()=>{const o=oui.n!=null?order(oui.n):null;if(oui.n!=null&&!o)oui.n=null;
+$("t-orders").innerHTML=o?renderQuote(o):oui.view==="fund"?renderFund():oui.view==="set"?renderOset():renderOrderList()};
+
+/* ---- events ---- */
+const oset=(n,field,val,msg)=>act(()=>rpc("sq_order_set",P({bn:n,field,val:String(val)})),msg);
+const lines=(o,k)=>(o[k]||[]).map(x=>({...x}));
+document.addEventListener("click",e=>{const b=e.target.closest("[data-oact]");if(!b)return;
+const a=b.dataset.oact,o=oui.n!=null?order(oui.n):null;
+const local={view:()=>{oui.view=b.dataset.v;oui.n=null;keep("squier-oview",oui.view);render();window.scrollTo({top:0})},
+open:()=>{oui.n=Number(b.dataset.n);oui.step=1;oui.splitEd=false;oui.addAdd=oui.addPart=false;render();window.scrollTo({top:0})},
+back:()=>{oui.n=null;render();window.scrollTo({top:0})},
+step:()=>{oui.step=Number(b.dataset.s);oui.addAdd=oui.addPart=false;render();window.scrollTo({top:0})},
+newq:()=>{oui.newq=!oui.newq;render();const el=document.querySelector('[data-fk="oq:l"]');el&&el.focus()},"newq-x":()=>{oui.newq=false;render()},
+"ladd-open":()=>{if(b.dataset.k==="part")oui.addPart=true;else oui.addAdd=true;render();const el=document.querySelector('[data-fk="ol:addons:n"]');el&&el.focus()},
+"ladd-x":()=>{oui.addAdd=oui.addPart=false;render()},
+"split-ed":()=>{oui.splitEd=!oui.splitEd;render()},adj:()=>{oui.adj=!oui.adj;render()},
+"t-ed":()=>{oui.tset[b.dataset.id]=!oui.tset[b.dataset.id];render()},"t-new":()=>{oui.addT=!oui.addT;render()},
+"m-new":()=>{oui.addM=b.dataset.v||"";render()},"p-new":()=>{oui.addP=!oui.addP;render()}};
+if(local[a])return local[a]();
+if(!needAs())return;
+if(!armed(b))return;
+const run={
+create:()=>act(async()=>{const n=await rpc("sq_order_new",P({t:fv("oq:t"),lbl:fv("oq:l")}));clearDraft("oq:l");oui.newq=false;oui.n=n;oui.step=1},"Quote started"),
+kind:()=>o&&o.kind!==b.dataset.v&&oset(o.n,"kind",b.dataset.v,"Type changed. Parts reloaded"),
+ladd:()=>{const nm=fv("ol:addons:n"),cs=fv("ol:addons:c").replace("$","");if(!nm||cs===""||isNaN(Number(cs)))return banner("Give the line a name and a cost.");
+const l=lines(o,"addons");l.push({name:nm,cost:r2(cs),base:false});act(async()=>{await rpc("sq_order_set",P({bn:o.n,field:"addons",val:JSON.stringify(l)}));clearDraft("ol:addons:n","ol:addons:c");oui.addAdd=oui.addPart=false},"Line added")},
+ldel:()=>{const k=b.dataset.k,l=lines(o,k);l.splice(Number(b.dataset.i),1);oset(o.n,k,JSON.stringify(l),"Line removed")},
+refresh:()=>oset(o.n,"parts_refresh","","Parts reloaded from Supplies"),
+hrs:()=>oset(o.n,"hours",Math.max(0,Number(o.hours)+Number(b.dataset.d))),
+pay:()=>o.pay!==b.dataset.v&&oset(o.n,"pay",b.dataset.v),
+ship:()=>oset(o.n,"ship",!o.ship),tax:()=>oset(o.n,"tax_on",!o.tax_on),
+price:()=>b.dataset.v!==""&&oset(o.n,"price",b.dataset.m+":"+b.dataset.v,"Price picked"),
+custom:()=>{const v=fv("op:custom").replace("$","");if(!v||isNaN(Number(v)))return banner("Type a price like 480.");oset(o.n,"price","custom:"+r2(v),"Price set")},
+"split-add":()=>{const cur=Object.fromEntries(splitMembers(o).map(m=>[m.id,m.shares]));cur[b.dataset.m]=1;oset(o.n,"split",JSON.stringify(cur),"Added to this order's split")},
+"split-save":()=>{const cur={};for(const el of document.querySelectorAll("[data-osplit]")){const v=Number(el.value);if(!(v>=0))return banner("Shares are numbers like 1 or 2.");cur[el.dataset.osplit]=v}
+act(async()=>{await rpc("sq_order_set",P({bn:o.n,field:"split",val:JSON.stringify(cur)}));oui.splitEd=false},"This order's split saved")},
+"split-reset":()=>act(async()=>{await rpc("sq_order_set",P({bn:o.n,field:"split",val:""}));oui.splitEd=false},"Back to the usual split"),
+st:()=>{const v=b.dataset.v,cur=chosen(o);
+if(v==="sold"){const k=calc(o);const r={...cur,ship_out:k.ship,pay_name:k.pm.name+" fee",method:o.method,cost:k.cost,takeoffs:k.tk};delete r.each;delete r.bill;
+return act(()=>rpc("sq_order_status",P({bn:o.n,st:"sold",r:JSON.stringify(r)})),"Sold. The money is on the Shop fund")}
+if(v==="deposit"&&o.status==="quote"&&o.deposit==null&&o.tracked)return act(async()=>{await rpc("sq_order_set",P({bn:o.n,field:"deposit",val:String(calc(o).cost)}));await rpc("sq_order_status",P({bn:o.n,st:v,r:""}))},"Deposit in");
+act(()=>rpc("sq_order_status",P({bn:o.n,st:v,r:""})),OSTAT[v])},
+shop:()=>act(()=>rpc("sq_shop_for",P({bn:o.n})),"Shopping list started for this order"),
+payback:()=>act(()=>rpc("sq_fund_set",P({mid:b.dataset.id,field:"paidback",val:"true"})),"Paid back"),
+unpay:()=>act(()=>rpc("sq_fund_set",P({mid:b.dataset.id,field:"paidback",val:"false"})),"Undone"),
+taxpaid:()=>act(()=>rpc("sq_fund_set",P({mid:b.dataset.id,field:"taxpaid",val:"true"})),"Marked paid to Texas"),
+untax:()=>act(()=>rpc("sq_fund_set",P({mid:b.dataset.id,field:"taxpaid",val:"false"})),"Undone"),
+mdel:()=>act(()=>rpc("sq_fund_set",P({mid:b.dataset.id,field:"del",val:""})),"Removed"),
+"adj-save":()=>{const amt=fv("fa:a").replace("$",""),nt=fv("fa:n");if(!amt||!nt)return banner("Enter the amount and what it was for.");
+act(async()=>{await rpc("sq_fund_set",P({mid:null,field:"adjust",val:fv("fa:d")+":"+amt+":"+nt}));clearDraft("fa:a","fa:n");oui.adj=false},"Added to the shop fund")},
+"t-add":()=>{const v=fv("ot:n");if(!v)return;act(async()=>{const id=await rpc("sq_type_set",P({tid:"",field:"new",val:v}));clearDraft("ot:n");oui.addT=false;oui.tset[id]=true},"Type added")},
+"t-on":()=>act(()=>rpc("sq_type_set",P({tid:b.dataset.id,field:"active",val:b.dataset.v}))),
+"p-add":()=>{const v=fv("op:n");if(!v)return;act(async()=>{await rpc("sq_pay_set",P({pid:"",field:"new",val:v}));clearDraft("op:n");oui.addP=false},"Added")},
+"p-on":()=>act(()=>rpc("sq_pay_set",P({pid:b.dataset.id,field:"active",val:b.dataset.v}))),
+"m-add":()=>{const v=fv("om:n");if(!v)return;act(async()=>{await rpc("sq_member_set",P({mid:"",field:oui.addM==="fund"?"newfund":"new",val:v}));clearDraft("om:n");oui.addM=""},"Added to the split")},
+"m-sh":()=>{const m=member(b.dataset.id);if(!m)return;const v=Math.max(0,Number(m.shares)+Number(b.dataset.d));act(()=>rpc("sq_member_set",P({mid:m.id,field:"shares",val:String(v)})))},
+"m-on":()=>act(()=>rpc("sq_member_set",P({mid:b.dataset.id,field:"active",val:b.dataset.v}))),
+taxdef:()=>act(()=>rpc("sq_conf_set",P({key:"q_tax_on",val:String(conf("q_tax_on")!=="true")})))};
+if(run[a])run[a]()});
+document.addEventListener("change",e=>{const el=e.target,o=oui.n!=null?order(oui.n):null;
+const guard=()=>{if(!needAs()){render();return false}return true};
+if(el.matches("[data-of]")&&o){const f=el.dataset.of,v=el.value.trim();const curv=o[f]==null?"":String(o[f]);if(v===curv||(v!==""&&curv!==""&&Number(v.replace("$",""))===Number(curv)))return;if(!guard())return;oset(o.n,f,v);return}
+if(el.matches("[data-oline]")&&o){const[k,i]=el.dataset.oline.split(":");const v=el.value.replace("$","").trim();if(v===""||isNaN(Number(v)))return render();if(!guard())return;const l=lines(o,k);l[Number(i)].cost=r2(v);oset(o.n,k,JSON.stringify(l));return}
+if(el.matches("[data-cf]")){const v=el.value.trim();if(v===String(conf(el.dataset.cf)??""))return;if(!guard())return;act(()=>rpc("sq_conf_set",P({key:el.dataset.cf,val:v})));return}
+if(el.matches("[data-tko]")){if(!guard())return;const s=new Set(takeoffs());if(el.checked)s.add(el.dataset.tko);else s.delete(el.dataset.tko);act(()=>rpc("sq_conf_set",P({key:"q_takeoffs",val:JSON.stringify([...s])})));return}
+if(el.matches("[data-otf]")){const tid=el.closest("[data-tid]").dataset.tid,t=otype(tid),f=el.dataset.otf,v=el.value.trim();if(!t||v===String(t[f]??""))return;if(!guard())return;act(()=>rpc("sq_type_set",P({tid,field:f,val:v})));return}
+if(el.matches("[data-pf]")){const pid=el.closest("[data-pid]").dataset.pid,x=pay(pid),f=el.dataset.pf,v=el.value.trim();if(!x||v===String(x[f]??"")||(f!=="name"&&Number(v)===Number(x[f])))return;if(!guard())return;act(()=>rpc("sq_pay_set",P({pid,field:f,val:v})));return}
+});
+
 /* ---------- shell ---------- */
 const drawAs=()=>{$("asSeg").innerHTML=[["","Team"],...PEOPLE.map(p=>[p,p])].map(([v,l])=>`<button type="button" data-as="${v}" aria-pressed="${me===v}">${l}</button>`).join("")};
 const renderTabs=()=>{
@@ -628,7 +958,7 @@ const fresh=seen?D.updates.filter(u=>Date.parse(u.at)>seen&&u.as_name!==me).leng
 const jb=open.filter(j=>{const f=info(j);return f.late||f.nudge||j.status==="review"}).length;
 const q=D.refs.filter(r=>r.kind==="question").length;
 const td=D.todos.filter(x=>!x.done&&x.due&&D.today&&x.due<=D.today).length;
-const bd={now:fresh,jobs:jb,todo:td,money:0,ref:q};
+const bd={now:fresh,jobs:jb,todo:td,money:0,orders:owes().length,ref:q};
 $("tabs").firstElementChild.innerHTML=TABS.map(([k,l,ic])=>`<button type="button" data-tab="${k}"${tab===k?' aria-current="page"':""}><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg>${l}${bd[k]?`<span class="bd">${bd[k]>99?"99+":bd[k]}</span>`:""}</button>`).join("");
 document.querySelectorAll("section[data-tab]").forEach(s=>{s.hidden=s.dataset.tab!==tab})};
 const themeBtn=()=>{const t=document.documentElement.dataset.theme||"auto";$("theme").textContent="Theme: "+(t==="auto"?"Auto":t==="light"?"Light":"Dark")};
@@ -636,7 +966,7 @@ const themeBtn=()=>{const t=document.documentElement.dataset.theme||"auto";$("th
 const render=()=>{
 const a=document.activeElement,fk=a&&a.dataset&&a.dataset.fk,sel=fk&&"selectionStart" in a?[a.selectionStart,a.selectionEnd]:null,val=fk?a.value:null;
 if(!loaded){$("t-now").innerHTML='<div class="empty">Loading…</div>';renderTabs();return}
-renderNow();renderJobs();renderTodos();renderMoney();renderRef();renderTabs();
+renderNow();renderJobs();renderTodos();renderMoney();renderOrders();renderRef();renderTabs();
 document.querySelectorAll("[data-draft]").forEach(el=>{const d=drafts[el.dataset.fk];if(d!=null&&el.value!==d)el.value=d});
 if(fk){const el=document.querySelector(`[data-fk="${CSS.escape(fk)}"]`);if(el){el.value=val;el.focus({preventScroll:true});if(sel)try{el.setSelectionRange(sel[0],sel[1])}catch(e){}}}};
 
@@ -655,7 +985,7 @@ const was=opened.has(k);if(d.open)opened.add(k);else opened.delete(k);keep("squi
 if(d.open&&!was&&(k.startsWith("j:")||k.startsWith("r:")))render()},true);
 document.addEventListener("keydown",e=>{
 if(e.key==="Enter"&&e.target.matches('[data-fk="at:t"]')){e.preventDefault();document.querySelector('[data-act="todo-add"]').click();return}
-if(e.key==="Enter"&&e.target.matches("input[data-k],input[data-if],input[data-tf],input[data-sname]")){e.preventDefault();e.target.blur();return}
+if(e.key==="Enter"&&e.target.matches("input[data-k],input[data-if],input[data-tf],input[data-sname],input[data-of],input[data-oline],input[data-cf],input[data-otf],input[data-pf]")){e.preventDefault();e.target.blur();return}
 if(e.key==="Enter"&&e.target.matches("input[data-fk^='st:']")){e.preventDefault();e.target.closest(".body").querySelector('[data-act="step-add"]').click();return}
 if((e.key==="Enter"||e.key===" ")&&e.target.matches(".lrow[role=button],.tip[role=button]")){e.preventDefault();e.target.click()}});
 $("asSeg").addEventListener("click",e=>{const b=e.target.closest("[data-as]");if(!b)return;me=PEOPLE.includes(b.dataset.as)?b.dataset.as:"";keep("squier-as",me);drawAs();banner("");render()});
@@ -669,7 +999,7 @@ document.addEventListener("click",e=>{
 const t=e.target;
 const gj=t.closest("[data-go-job]");if(gj&&!t.closest("button")){goJob(gj.dataset.goJob);return}
 const gr=t.closest("[data-go-ref]");if(gr){goRef(gr.dataset.goRef);return}
-const gt=t.closest("[data-go-tab]");if(gt){go(gt.dataset.goTab);return}
+const gt=t.closest("[data-go-tab]");if(gt){if(gt.dataset.oview){oui.view=gt.dataset.oview;oui.n=null}go(gt.dataset.goTab);return}
 const pb=t.closest("[data-person]");if(pb){person=person===pb.dataset.person?"all":pb.dataset.person;render();return}
 const b=t.closest("[data-act]");if(!b)return;
 const a=b.dataset.act,d=b.closest("details[data-id]"),jid=b.dataset.id||(d&&d.dataset.id);
@@ -760,7 +1090,7 @@ const refresh=async force=>{
 try{
 if(!force){const r=await rpc("sq_rev",{p:pass});if(r===rev){live("on","Live");return}}
 const d=await rpc("sq_load",{p:pass});rev=d.rev;
-D={jobs:d.jobs||[],updates:d.updates||[],steps:d.steps||[],todos:d.todos||[],items:d.items||[],builds:d.builds||[],refs:d.refs||[],stages:d.stages||[],today:d.today||""};
+D={jobs:d.jobs||[],updates:d.updates||[],steps:d.steps||[],todos:d.todos||[],items:d.items||[],builds:d.builds||[],refs:d.refs||[],stages:d.stages||[],otypes:d.otypes||[],members:d.members||[],pays:d.pays||[],moves:d.moves||[],conf:d.conf||{},today:d.today||""};
 if(seen==null){seen=Date.now();keep("squier-seen",seen)}
 const first=!loaded;loaded=true;live("on","Live");if(first){$("app").classList.add("intro");setTimeout(()=>$("app").classList.remove("intro"),1200)}render();
 }catch(e){if(e.code==="28P01")return lockOut("Wrong passcode.");live("off","Offline")}};
