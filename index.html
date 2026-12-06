@@ -206,7 +206,12 @@ details.mini:first-child{margin-top:0;border-top:0}
 .lk{cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 details.job summary .pb{margin-top:8px}
 .hint{font-size:14px;color:var(--muted);margin:0 2px 12px}
+.steps .row.na .sb{text-decoration:none;font-style:italic}
+.steps .row.na .tick{opacity:.55}
+.sline{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.btn.na{margin-top:4px;min-height:34px}
 </style>
+
 <style>
 .gate{max-width:420px;margin:32px auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
 .gate h2{font-size:26px;margin-bottom:8px}
@@ -392,7 +397,7 @@ const jobBody=j=>{const id=esc(j.id),st=j.status,ow=okOwner(j.owner),ss=stepsOf(
 const waitOpen=ui.wait[j.id]||st==="waiting";
 let h=`<div class="body">${j.detail?`<p class="note" style="margin:0 0 10px">${esc(j.detail)}</p>`:""}`;
 const se=ui.stEdit[j.id];
-h+=`<div class="hd" style="margin-top:0;display:flex;justify-content:space-between;align-items:center">Stages<button class="btn sm" type="button" data-act="st-edit">${se?"Done editing":"Edit stages"}</button></div><div class="steps">${ss.length?ss.map(s=>`<div class="row${s.done?" got":""}"><input class="tick" type="checkbox" data-step="${esc(s.id)}"${s.done?" checked":""} aria-label="Done: ${esc(s.body)}"><div class="nm">${se?`<input type="text" data-sname="${esc(s.id)}" data-fk="sn:${esc(s.id)}" maxlength="160" value="${esc(s.body)}">`:`<span class="sb">${esc(s.body)}</span>`}${s.done?`<div class="note">Done by ${esc(okOwner(s.done_as)||"someone")} · ${esc(when(s.done_at))}${s.due?" · was due "+md(s.due):""}</div>`:`<label class="sdue${s.due&&D.today&&s.due<D.today?" od":""}">${s.due&&D.today&&s.due<D.today?"Overdue · due":"Due"}<input type="date" data-sdue="${esc(s.id)}" value="${esc(s.due||"")}"></label>`}</div>${se?`<button class="btn x" type="button" data-act="step-del" data-arm="" data-sid="${esc(s.id)}" aria-label="Remove stage">✕</button>`:""}</div>`).join(""):`<div class="note" style="padding:6px 0">No stages yet. Add the first one.</div>`}</div>`;
+h+=`<div class="hd" style="margin-top:0;display:flex;justify-content:space-between;align-items:center">Stages<button class="btn sm" type="button" data-act="st-edit">${se?"Done editing":"Edit stages"}</button></div><div class="steps">${ss.length?ss.map(s=>`<div class="row${s.na?" got na":s.done?" got":""}"><input class="tick" type="checkbox" data-step="${esc(s.id)}"${s.done?" checked":""} aria-label="${s.na?"N/A":"Done"}: ${esc(s.body)}"><div class="nm">${se?`<input type="text" data-sname="${esc(s.id)}" data-fk="sn:${esc(s.id)}" maxlength="160" value="${esc(s.body)}">`:`<span class="sb">${esc(s.body)}</span>`}${s.done?`<div class="note">${s.na?"N/A · marked by":"Done by"} ${esc(okOwner(s.done_as)||"someone")} · ${esc(when(s.done_at))}${s.due?" · was due "+md(s.due):""}</div>`:`<div class="sline"><label class="sdue${s.due&&D.today&&s.due<D.today?" od":""}">${s.due&&D.today&&s.due<D.today?"Overdue · due":"Due"}<input type="date" data-sdue="${esc(s.id)}" value="${esc(s.due||"")}"></label><button class="btn sm na" type="button" data-act="step-na" data-sid="${esc(s.id)}" aria-label="Mark N/A: ${esc(s.body)}">N/A</button></div>`}</div>${se?`<button class="btn x" type="button" data-act="step-del" data-arm="" data-sid="${esc(s.id)}" aria-label="Remove stage">✕</button>`:""}</div>`).join(""):`<div class="note" style="padding:6px 0">No stages yet. Add the first one.</div>`}</div>`;
 if(se)h+=`<div class="row2" style="margin-top:4px"><input type="text" data-fk="st:${id}" data-draft maxlength="160" placeholder="Add a stage at the end"><button class="btn" type="button" data-act="step-add">Add stage</button></div>`;
 if(ss.length&&ss.every(x=>x.done)&&st!=="review"&&st!=="done")h+=`<div class="callout rv"><b>All stages done.</b> Mark it Ready to close; someone else confirms.<div class="row2"><button class="btn pri" type="button" data-act="ready">Ready to close</button></div></div>`;
 h+=`<div class="fields" style="margin-top:14px">
@@ -424,7 +429,7 @@ const rows=list.map(jobRow).join("");
 const dn=D.jobs.filter(j=>j.status==="done").length;
 let h=`<div class="sh"><h2>Jobs</h2><span>${dn} of ${D.jobs.length} done</span></div>
 <div class="who">${cards.map(c=>`<button type="button" data-person="${c[0]}" aria-pressed="${person===c[0]}"><b>${c[2]}</b><span>${esc(c[1])}</span></button>`).join("")}</div>
-<p class="hint">One job per guitar. Each runs through the same stages; tick them off as you go.</p>
+<p class="hint">One job per guitar. Each runs through the same stages; tick them off as you go, or mark one N/A if it doesn't apply.</p>
 <div class="group">${rows||`<div class="empty">${D.jobs.length?"No jobs here.":"No guitars yet. Start one below."}</div>`}</div>
 <div class="foot-tools"><button class="btn" type="button" data-act="guitar-new">+ New guitar</button><button class="btn" type="button" data-act="showdone">${showDone?"Hide done jobs":`Show done jobs (${doneN})`}</button></div>`;
 $("t-jobs").innerHTML=h};
@@ -596,6 +601,7 @@ reopen:()=>act(()=>rpc("sq_job_set",P({jid,field:"status",val:"doing"}))),
 post:()=>{const v=fv("n:"+jid);if(!v)return;b.disabled=true;act(async()=>{await rpc("sq_post",P({jid,msg:v}));clearDraft("n:"+jid);const el=document.querySelector(`[data-fk="n:${CSS.escape(jid)}"]`);if(el)el.value=""},"Posted")},
 del:()=>act(()=>rpc("sq_job_del",P({jid})),"Job deleted"),
 "step-add":()=>{const v=fv("st:"+jid);if(!v)return;act(async()=>{await rpc("sq_step_add",P({jid,b:v}));clearDraft("st:"+jid);const el=document.querySelector(`[data-fk="st:${CSS.escape(jid)}"]`);if(el)el.value=""},"Stage added")},
+"step-na":()=>act(()=>rpc("sq_step_set",P({sid:b.dataset.sid,act:"na",val:"true"})),"Marked N/A. Untick to undo"),
 "step-del":()=>act(()=>rpc("sq_step_set",P({sid:b.dataset.sid,act:"del",val:""})),"Stage removed"),
 "guitar-new":()=>act(async()=>{const nid=await rpc("sq_guitar_add",P({}));opened.add("j:"+nid);keep("squier-open",[...opened])},"New guitar started"),
 ready:()=>act(()=>rpc("sq_job_set",P({jid,field:"status",val:"review"})),"Marked done. Someone else confirms"),
