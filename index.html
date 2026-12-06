@@ -296,7 +296,7 @@ let person="all",showDone=load("squier-showdone")??true;
 let seen=load("squier-seen");
 const opened=new Set(load("squier-open")||[]);
 const drafts={};
-const ui={todo:{},hist:{},wait:{},item:{},addRef:{},addItem:false,addJob:false,more:false};
+const ui={stEdit:{},todo:{},hist:{},wait:{},item:{},addRef:{},addItem:false,more:false};
 
 /* ---------- server ---------- */
 const rpc=async(fn,args={})=>{
@@ -319,6 +319,7 @@ const needAs=()=>{if(me)return true;banner("Pick your name at the top first. Tea
 
 /* ---------- job facts ---------- */
 const stepsOf=id=>D.steps.filter(s=>s.job===id).sort((a,b)=>a.ord-b.ord);
+const stageLabel=j=>{const ss=stepsOf(j.id);if(!ss.length)return"No stages yet";const i=ss.findIndex(x=>!x.done);return i<0?"All stages done":`Stage ${i+1} of ${ss.length}: ${ss[i].body}`};
 const nextStep=j=>{const s=stepsOf(j.id).find(s=>!s.done);return s?s.body:(j.step||"")};
 const info=j=>{
 const t=D.today,open=j.status!=="done",active=open&&j.status!=="review";
@@ -341,8 +342,8 @@ const canConfirm=j=>me&&me!==j.owner&&me!==j.done_as;
 const confirmer=j=>{const n=[...new Set([j.owner,j.done_as].filter(okOwner))];return n.length?"Someone other than "+n.join(" or ")+" confirms it.":"Someone else confirms it."};
 
 /* ---------- rendering helpers ---------- */
-const lrow=(j,right)=>{const f=info(j),s=nextStep(j);
-return `<div class="lrow" role="button" tabindex="0" data-go-job="${esc(j.id)}"><span class="t">${esc(j.title)}</span><span class="s">${s?`<span class="nx" style="color:var(--ordk);font-weight:700">Now: ${esc(s)}</span>`:"No steps yet"}${esc(quiet(j,f))}${flagsHtml(j,f)}</span><span class="r">${right??(okOwner(j.owner)||"Unassigned")}</span></div>`};
+const lrow=(j,right)=>{const f=info(j);
+return `<div class="lrow" role="button" tabindex="0" data-go-job="${esc(j.id)}"><span class="t">${esc(j.title)}</span><span class="s"><span class="nx" style="color:var(--ordk);font-weight:700">${esc(stageLabel(j))}</span>${esc(quiet(j,f))}${flagsHtml(j,f)}</span><span class="r">${right??(okOwner(j.owner)||"Unassigned")}</span></div>`};
 const sec=(id,title,right,inner)=>`<section class="sec" aria-labelledby="${id}"><div class="sh"><h2 id="${id}">${title}</h2>${right?`<span>${right}</span>`:""}</div>${inner}</section>`;
 const ok=k=>opened.has(k)?" open":"";
 
@@ -390,8 +391,10 @@ $("t-now").innerHTML=h};
 const jobBody=j=>{const id=esc(j.id),st=j.status,ow=okOwner(j.owner),ss=stepsOf(j.id),mine=D.updates.filter(u=>u.job===j.id),notes=mine.filter(u=>u.kind!=="change"),hist=mine.filter(u=>u.kind==="change");
 const waitOpen=ui.wait[j.id]||st==="waiting";
 let h=`<div class="body">${j.detail?`<p class="note" style="margin:0 0 10px">${esc(j.detail)}</p>`:""}`;
-h+=`<div class="hd" style="margin-top:0">Steps</div><div class="steps">${ss.length?ss.map(s=>`<div class="row${s.done?" got":""}"><input class="tick" type="checkbox" data-step="${esc(s.id)}"${s.done?" checked":""} aria-label="Done: ${esc(s.body)}"><div class="nm"><span class="sb">${esc(s.body)}</span>${s.done?`<div class="note">Done by ${esc(okOwner(s.done_as)||"someone")} · ${esc(when(s.done_at))}${s.due?" · was due "+md(s.due):""}</div>`:`<label class="sdue${s.due&&D.today&&s.due<D.today?" od":""}">${s.due&&D.today&&s.due<D.today?"Overdue · due":"Due"}<input type="date" data-sdue="${esc(s.id)}" value="${esc(s.due||"")}"></label>`}</div><button class="btn x" type="button" data-act="step-del" data-sid="${esc(s.id)}" aria-label="Remove step">✕</button></div>`).join(""):`<div class="note" style="padding:6px 0">${j.step?"Old note: "+esc(j.step)+". ":""}No steps yet. Add the first one.</div>`}</div>`;
-h+=`<div class="row2" style="margin-top:4px"><input type="text" data-fk="st:${id}" data-draft maxlength="160" placeholder="Add a step"><button class="btn" type="button" data-act="step-add">Add step</button></div>`;
+const se=ui.stEdit[j.id];
+h+=`<div class="hd" style="margin-top:0;display:flex;justify-content:space-between;align-items:center">Stages<button class="btn sm" type="button" data-act="st-edit">${se?"Done editing":"Edit stages"}</button></div><div class="steps">${ss.length?ss.map(s=>`<div class="row${s.done?" got":""}"><input class="tick" type="checkbox" data-step="${esc(s.id)}"${s.done?" checked":""} aria-label="Done: ${esc(s.body)}"><div class="nm">${se?`<input type="text" data-sname="${esc(s.id)}" data-fk="sn:${esc(s.id)}" maxlength="160" value="${esc(s.body)}">`:`<span class="sb">${esc(s.body)}</span>`}${s.done?`<div class="note">Done by ${esc(okOwner(s.done_as)||"someone")} · ${esc(when(s.done_at))}${s.due?" · was due "+md(s.due):""}</div>`:`<label class="sdue${s.due&&D.today&&s.due<D.today?" od":""}">${s.due&&D.today&&s.due<D.today?"Overdue · due":"Due"}<input type="date" data-sdue="${esc(s.id)}" value="${esc(s.due||"")}"></label>`}</div>${se?`<button class="btn x" type="button" data-act="step-del" data-arm="" data-sid="${esc(s.id)}" aria-label="Remove stage">✕</button>`:""}</div>`).join(""):`<div class="note" style="padding:6px 0">No stages yet. Add the first one.</div>`}</div>`;
+if(se)h+=`<div class="row2" style="margin-top:4px"><input type="text" data-fk="st:${id}" data-draft maxlength="160" placeholder="Add a stage at the end"><button class="btn" type="button" data-act="step-add">Add stage</button></div>`;
+if(ss.length&&ss.every(x=>x.done)&&st!=="review"&&st!=="done")h+=`<div class="callout rv"><b>All stages done.</b> Mark it Ready to close; someone else confirms.<div class="row2"><button class="btn pri" type="button" data-act="ready">Ready to close</button></div></div>`;
 h+=`<div class="fields" style="margin-top:14px">
 <label class="f">Owner<select data-k="owner"><option value="">Unassigned</option>${PEOPLE.map(p=>`<option${p===ow?" selected":""}>${p}</option>`).join("")}</select></label>
 <label class="f">Status<select data-k="status">${["todo","doing","waiting","review"].map(k=>`<option value="${k}"${(waitOpen?"waiting":st)===k?" selected":""}>${STATUS[k]}${k==="waiting"?" on…":""}</option>`).join("")}${st==="done"?`<option value="done" selected disabled>Done</option>`:""}</select></label>
@@ -409,7 +412,7 @@ ${hist.length?`<button class="btn sm" type="button" data-act="hist" style="margi
 return h};
 const logLi=u=>`<li class="${u.kind==="change"?"chg":""}"><span class="meta"><b>${esc(okOwner(u.as_name)||"Someone")}</b> · ${esc(when(u.at))}</span>${esc(u.body)}</li>`;
 const jobRow=j=>{const f=info(j),st=STATUS[j.status]?j.status:"todo",ow=okOwner(j.owner),s=nextStep(j),ss=stepsOf(j.id),sn=ss.filter(x=>x.done).length;
-return `<details class="job${st==="done"?" done":""}" data-id="${esc(j.id)}" data-ok="j:${esc(j.id)}"${ok("j:"+j.id)}><summary><h3>${esc(j.title)}</h3><span class="sm">${s&&st!=="done"?`<span class="nx">Now: ${esc(s)}</span>`:st==="done"?"Done":"No steps yet"}${ss.length&&st!=="done"?` · ${sn} of ${ss.length} steps`:""}${st!=="done"?esc(quiet(j,f)):""}${flagsHtml(j,f,false)}</span><span class="tag st st-${st}">${STATUS[st]}</span><span class="own${ow?"":" none"}">${ow||"Unassigned"}</span>${chev}${ss.length&&st!=="done"?`<div class="pb" aria-hidden="true"><span style="width:${Math.round(sn/ss.length*100)}%"></span></div>`:""}</summary>${opened.has("j:"+j.id)?jobBody(j):""}</details>`};
+return `<details class="job${st==="done"?" done":""}" data-id="${esc(j.id)}" data-ok="j:${esc(j.id)}"${ok("j:"+j.id)}><summary><h3>${esc(j.title)}</h3><span class="sm">${st==="done"?"Done":`<span class="nx">${esc(stageLabel(j))}</span>`}${st!=="done"?esc(quiet(j,f)):""}${flagsHtml(j,f,false)}</span><span class="tag st st-${st}">${STATUS[st]}</span><span class="own${ow?"":" none"}">${ow||"Unassigned"}</span>${chev}${ss.length&&st!=="done"?`<div class="pb" aria-hidden="true"><span style="width:${Math.round(sn/ss.length*100)}%"></span></div>`:""}</summary>${opened.has("j:"+j.id)?jobBody(j):""}</details>`};
 const renderJobs=()=>{
 const open=D.jobs.filter(j=>j.status!=="done");
 const cards=[...PEOPLE.map(p=>[p,p,open.filter(j=>j.owner===p).length]),["none","No owner",open.filter(j=>!okOwner(j.owner)).length]];
@@ -417,18 +420,13 @@ let list=D.jobs.slice().sort((a,b)=>TRACKS.indexOf(a.track)-TRACKS.indexOf(b.tra
 if(person==="none")list=list.filter(j=>!okOwner(j.owner));else if(person!=="all")list=list.filter(j=>j.owner===person);
 const doneN=list.filter(j=>j.status==="done").length;
 if(!showDone)list=list.filter(j=>j.status!=="done");
-let rows="",cur=null;
-for(const j of list){const t=TRACKS.includes(j.track)?j.track:"Other";if(t!==cur){cur=t;rows+=`<div class="trk">${t==="Build"||t==="Brand"?t+" track":t}</div>`}rows+=jobRow(j)}
+const rows=list.map(jobRow).join("");
 const dn=D.jobs.filter(j=>j.status==="done").length;
 let h=`<div class="sh"><h2>Jobs</h2><span>${dn} of ${D.jobs.length} done</span></div>
 <div class="who">${cards.map(c=>`<button type="button" data-person="${c[0]}" aria-pressed="${person===c[0]}"><b>${c[2]}</b><span>${esc(c[1])}</span></button>`).join("")}</div>
-<div class="group">${rows||`<div class="empty">${D.jobs.length?"No jobs here.":"No jobs yet. Add the first one below."}</div>`}</div>
-<div class="foot-tools"><button class="btn" type="button" data-act="job-new">+ Add a job</button><button class="btn" type="button" data-act="showdone">${showDone?"Hide done jobs":`Show done jobs (${doneN})`}</button></div>`;
-if(ui.addJob)h+=`<div class="group body" style="margin-top:10px;border-radius:14px"><div class="fields">
-<label class="f wide">Job<input type="text" data-fk="aj:t" data-draft maxlength="120"></label>
-<label class="f">Track<select data-fk="aj:tr">${TRACKS.map(t=>`<option>${t}</option>`).join("")}</select></label>
-<label class="f">Owner<select data-fk="aj:o"><option value="">Unassigned</option>${PEOPLE.map(p=>`<option>${p}</option>`).join("")}</select></label></div>
-<div class="row2"><button class="btn pri" type="button" data-act="job-add">Add job</button><button class="btn" type="button" data-act="job-cancel">Cancel</button></div></div>`;
+<p class="hint">One job per guitar. Each runs through the same stages; tick them off as you go.</p>
+<div class="group">${rows||`<div class="empty">${D.jobs.length?"No jobs here.":"No guitars yet. Start one below."}</div>`}</div>
+<div class="foot-tools"><button class="btn" type="button" data-act="guitar-new">+ New guitar</button><button class="btn" type="button" data-act="showdone">${showDone?"Hide done jobs":`Show done jobs (${doneN})`}</button></div>`;
 $("t-jobs").innerHTML=h};
 
 /* ---------- To-dos ---------- */
@@ -438,12 +436,14 @@ return f};
 const TB=["Overdue","Today","This week","Later","No date"];
 const todoRow=x=>{const f=tInfo(x),id=esc(x.id),jb=x.job&&D.jobs.find(j=>j.id===x.job),ed=ui.todo[x.id];
 const chip=x.done?"":f.late?`<span class="flag od">Overdue ${plural(f.late,"day")}</span>`:f.today?`<span class="flag dt">Due today</span>`:f.soon?`<span class="flag dt">Due ${md(x.due)}</span>`:x.due?`<span class="note">due ${md(x.due)}</span>`:"";
-return `<div class="row${x.done?" got":""}"><input class="tick" type="checkbox" data-todo="${id}"${x.done?" checked":""} aria-label="Done: ${esc(x.title)}"><div class="nm"><span class="sb">${esc(x.title)}</span><div class="meta2"><span class="note"><b style="color:var(--ink2)">${esc(okOwner(x.owner)||"Anyone")}</b></span>${chip}${jb?`<span class="note lk" role="button" tabindex="0" data-go-job="${esc(jb.id)}">Job: ${esc(jb.title)} ›</span>`:""}${x.done?`<span class="note">Done by ${esc(okOwner(x.done_as)||"someone")} · ${esc(when(x.done_at))}</span>`:""}<button class="btn sm" type="button" data-act="todo-edit" data-tid="${id}">${ed?"Close":"Edit"}</button></div></div>
+return `<div class="row${x.done?" got":""}"><input class="tick" type="checkbox" data-todo="${id}"${x.done?" checked":""} aria-label="Done: ${esc(x.title)}"><div class="nm"><span class="sb">${esc(x.title)}</span>${x.note?`<div class="note">${esc(x.note)}</div>`:""}<div class="meta2"><span class="note"><b style="color:var(--ink2)">${esc(okOwner(x.owner)||"Anyone")}</b></span>${chip}${jb?`<span class="note lk" role="button" tabindex="0" data-go-job="${esc(jb.id)}">Job: ${esc(jb.title)} ›</span>`:""}${x.done?`<span class="note">Done by ${esc(okOwner(x.done_as)||"someone")} · ${esc(when(x.done_at))}</span>`:""}<button class="btn sm" type="button" data-act="todo-edit" data-tid="${id}">${ed?"Close":"Edit"}</button></div></div>
 ${ed?`<div class="edit" data-tid="${id}"><div class="fields">
 <label class="f wide">To-do<input type="text" data-tf="title" data-fk="te:${id}:t" maxlength="160" value="${esc(x.title)}"></label>
 <label class="f">Who<select data-tf="owner"><option value="">Anyone</option>${PEOPLE.map(p=>`<option${p===x.owner?" selected":""}>${p}</option>`).join("")}</select></label>
 <label class="f">Due<input type="date" data-tf="due" value="${esc(x.due||"")}"></label>
-<label class="f wide">Job<select data-tf="job">${jobOpts(x.job)}</select></label>
+<label class="f">Section<select data-tf="section">${TRACKS.map(t=>`<option${t===(x.section||"Other")?" selected":""}>${t}</option>`).join("")}</select></label>
+<label class="f">Job<select data-tf="job">${jobOpts(x.job)}</select></label>
+<label class="f wide">Note<input type="text" data-tf="note" data-fk="te:${id}:n" maxlength="300" value="${esc(x.note||"")}"></label>
 </div><div class="row2"><button class="btn del" type="button" data-act="todo-del" data-arm="Delete to-do" data-tid="${id}">Delete to-do</button></div></div>`:""}</div>`};
 const jobOpts=sel=>'<option value="">No job</option>'+D.jobs.filter(j=>j.status!=="done"||j.id===sel).sort((a,b)=>TRACKS.indexOf(a.track)-TRACKS.indexOf(b.track)||(a.ord||0)-(b.ord||0)).map(j=>`<option value="${esc(j.id)}"${j.id===sel?" selected":""}>${esc(j.title)}</option>`).join("");
 const todoList=l=>TB.map(b=>{const r=l.filter(x=>tInfo(x).bucket===b).sort((a,c)=>(a.due||"9").localeCompare(c.due||"9")||Date.parse(a.created_at)-Date.parse(c.created_at));return r.length?`<div class="trk bkt">${b}</div><div class="todos" style="padding:0 16px">${r.map(todoRow).join("")}</div>`:""}).join("");
@@ -454,9 +454,10 @@ let h=`<div class="sh"><h2>To-dos</h2><span>${open.length} open</span></div>
 <label class="f wide">New to-do<input type="text" data-fk="at:t" data-draft maxlength="160" placeholder="Like: order clear coat"></label>
 <label class="f">Who<select data-fk="at:o"><option value="">Anyone</option>${PEOPLE.map(p=>`<option${p===me?" selected":""}>${p}</option>`).join("")}</select></label>
 <label class="f">Due<input type="date" data-fk="at:d"></label>
-<label class="f wide">Job (optional)<select data-fk="at:j">${jobOpts("")}</select></label>
+<label class="f">Section<select data-fk="at:s">${TRACKS.map(t=>`<option>${t}</option>`).join("")}</select></label>
+<label class="f">Job (optional)<select data-fk="at:j">${jobOpts("")}</select></label>
 </div><div class="row2"><button class="btn pri" type="button" data-act="todo-add">Add to-do</button></div></div>
-<div class="group">${open.length?todoList(open):`<div class="empty">Nothing open. Add one above.</div>`}</div>`;
+<div class="group">${open.length?TRACKS.map(t=>{const r=open.filter(x=>(x.section||"Other")===t).sort((a,c)=>(a.ord||0)-(c.ord||0)||Date.parse(a.created_at)-Date.parse(c.created_at));return r.length?`<div class="trk bkt">${t}</div><div class="todos" style="padding:0 16px">${r.map(todoRow).join("")}</div>`:""}).join(""):`<div class="empty">Nothing open. Add one above.</div>`}</div>`;
 if(done.length)h+=`<div class="group" style="margin-top:12px"><details data-ok="td:done"${ok("td:done")}><summary><h3>Done</h3><span class="sm">${plural(done.length,"to-do")} in the last 30 days</span>${chev}</summary><div class="todos" style="padding:0 16px">${done.map(todoRow).join("")}</div></details></div>`;
 $("t-todo").innerHTML=h};
 
@@ -556,7 +557,7 @@ const was=opened.has(k);if(d.open)opened.add(k);else opened.delete(k);keep("squi
 if(d.open&&!was&&(k.startsWith("j:")||k.startsWith("r:")))render()},true);
 document.addEventListener("keydown",e=>{
 if(e.key==="Enter"&&e.target.matches('[data-fk="at:t"]')){e.preventDefault();document.querySelector('[data-act="todo-add"]').click();return}
-if(e.key==="Enter"&&e.target.matches("input[data-k],input[data-if],input[data-tf]")){e.preventDefault();e.target.blur();return}
+if(e.key==="Enter"&&e.target.matches("input[data-k],input[data-if],input[data-tf],input[data-sname]")){e.preventDefault();e.target.blur();return}
 if(e.key==="Enter"&&e.target.matches("input[data-fk^='st:']")){e.preventDefault();e.target.closest(".body").querySelector('[data-act="step-add"]').click();return}
 if((e.key==="Enter"||e.key===" ")&&e.target.matches(".lrow[role=button]")){e.preventDefault();e.target.click()}});
 $("asSeg").addEventListener("click",e=>{const b=e.target.closest("[data-as]");if(!b)return;me=PEOPLE.includes(b.dataset.as)?b.dataset.as:"";keep("squier-as",me);drawAs();banner("");render()});
@@ -575,8 +576,8 @@ const pb=t.closest("[data-person]");if(pb){person=person===pb.dataset.person?"al
 const b=t.closest("[data-act]");if(!b)return;
 const a=b.dataset.act,d=b.closest("details[data-id]"),jid=b.dataset.id||(d&&d.dataset.id);
 const local={more:()=>{ui.more=true;render()},hist:()=>{ui.hist[jid]=!ui.hist[jid];render()},showdone:()=>{showDone=!showDone;keep("squier-showdone",showDone);render()},
-"job-new":()=>{ui.addJob=true;render();const el=document.querySelector('[data-fk="aj:t"]');el&&el.focus()},"job-cancel":()=>{ui.addJob=false;render()},
 "item-new":()=>{ui.addItem=true;render();const el=document.querySelector('[data-fk="ai:n"]');el&&el.focus()},"item-cancel":()=>{ui.addItem=false;render()},
+"st-edit":()=>{ui.stEdit[jid]=!ui.stEdit[jid];render()},
 "todo-edit":()=>{const i=b.dataset.tid;ui.todo[i]=!ui.todo[i];render()},
 "item-edit":()=>{const i=b.dataset.iid;ui.item[i]=ui.item[i]==="full"?"":"full";render()},"item-close":()=>{delete ui.item[b.dataset.iid];render()},
 "ref-new":()=>{ui.addRef[b.dataset.kind]=true;render();const el=document.querySelector(`[data-fk="ar:${b.dataset.kind}:t"]`);el&&el.focus()},"ref-cancel":()=>{ui.addRef[b.dataset.kind]=false;render()},
@@ -594,11 +595,12 @@ reopen:()=>act(()=>rpc("sq_job_set",P({jid,field:"status",val:"doing"}))),
 "wait-save":()=>{const v=fv("w:"+jid);if(!v)return banner("Say who or what it's waiting on.");act(async()=>{await rpc("sq_job_set",P({jid,field:"waiting",val:v}));delete ui.wait[jid];clearDraft("w:"+jid)})},
 post:()=>{const v=fv("n:"+jid);if(!v)return;b.disabled=true;act(async()=>{await rpc("sq_post",P({jid,msg:v}));clearDraft("n:"+jid);const el=document.querySelector(`[data-fk="n:${CSS.escape(jid)}"]`);if(el)el.value=""},"Posted")},
 del:()=>act(()=>rpc("sq_job_del",P({jid})),"Job deleted"),
-"step-add":()=>{const v=fv("st:"+jid);if(!v)return;act(async()=>{await rpc("sq_step_add",P({jid,b:v}));clearDraft("st:"+jid);const el=document.querySelector(`[data-fk="st:${CSS.escape(jid)}"]`);if(el)el.value=""},"Step added")},
-"step-del":()=>act(()=>rpc("sq_step_set",P({sid:b.dataset.sid,act:"del",val:""})),"Step removed"),
-"job-add":()=>{const v=fv("aj:t");if(!v)return;act(async()=>{const nid=await rpc("sq_job_add",P({t:v,tr:fv("aj:tr"),ow:fv("aj:o")}));opened.add("j:"+nid);keep("squier-open",[...opened]);clearDraft("aj:t");ui.addJob=false},"Job added")},
+"step-add":()=>{const v=fv("st:"+jid);if(!v)return;act(async()=>{await rpc("sq_step_add",P({jid,b:v}));clearDraft("st:"+jid);const el=document.querySelector(`[data-fk="st:${CSS.escape(jid)}"]`);if(el)el.value=""},"Stage added")},
+"step-del":()=>act(()=>rpc("sq_step_set",P({sid:b.dataset.sid,act:"del",val:""})),"Stage removed"),
+"guitar-new":()=>act(async()=>{const nid=await rpc("sq_guitar_add",P({}));opened.add("j:"+nid);keep("squier-open",[...opened])},"New guitar started"),
+ready:()=>act(()=>rpc("sq_job_set",P({jid,field:"status",val:"review"})),"Marked done. Someone else confirms"),
 "item-add":()=>{const n=fv("ai:n");if(!n)return;act(async()=>{await rpc("sq_item_add",P({g:fv("ai:g"),nm:n,u:fv("ai:u"),pr:fv("ai:p"),kp:fv("ai:k")==="true"}));clearDraft("ai:n","ai:u","ai:p");ui.addItem=false},"Item added")},
-"todo-add":()=>{const v=fv("at:t");if(!v)return;act(async()=>{await rpc("sq_todo_add",P({t:v,ow:fv("at:o"),d:fv("at:d"),jid:fv("at:j")}));clearDraft("at:t");const el=document.querySelector('[data-fk="at:t"]');if(el)el.value=""},"To-do added")},
+"todo-add":()=>{const v=fv("at:t");if(!v)return;act(async()=>{await rpc("sq_todo_new",P({t:v,ow:fv("at:o"),d:fv("at:d"),jid:fv("at:j"),sec:fv("at:s")}));clearDraft("at:t");const el=document.querySelector('[data-fk="at:t"]');if(el)el.value=""},"To-do added")},
 "todo-del":()=>act(async()=>{await rpc("sq_todo_set",P({tid:b.dataset.tid,field:"del",val:""}));delete ui.todo[b.dataset.tid]},"To-do deleted"),
 "item-del":()=>act(async()=>{await rpc("sq_item_set",P({iid:b.dataset.iid,field:"del",val:""}));delete ui.item[b.dataset.iid]},"Item removed"),
 "ref-add":()=>{const k=b.dataset.kind,ti=fv(`ar:${k}:t`);if(!ti)return;act(async()=>{await rpc("sq_ref_add",P({k,t:ti,b:fv(`ar:${k}:b`),u:fv(`ar:${k}:u`)}));clearDraft(`ar:${k}:t`,`ar:${k}:b`,`ar:${k}:u`);ui.addRef[k]=false},"Added")},
@@ -610,8 +612,9 @@ if(!ch.length)return toast("No changes");act(async()=>{for(const[f,v] of ch)awai
 if(run[a])run[a]()});
 
 document.addEventListener("change",e=>{const el=e.target;
-if(el.matches("input[data-step]")){if(!needAs()){el.checked=!el.checked;return}act(()=>rpc("sq_step_set",P({sid:el.dataset.step,act:"tick",val:String(el.checked)})),el.checked?"Step done":"Step reopened");return}
+if(el.matches("input[data-step]")){if(!needAs()){el.checked=!el.checked;return}act(()=>rpc("sq_step_set",P({sid:el.dataset.step,act:"tick",val:String(el.checked)})),el.checked?"Stage done":"Stage reopened");return}
 if(el.matches("input[data-todo]")){if(!needAs()){el.checked=!el.checked;return}act(()=>rpc("sq_todo_set",P({tid:el.dataset.todo,field:"done",val:String(el.checked)})),el.checked?"Done":"Reopened");return}
+if(el.matches("input[data-sname]")){const st=D.steps.find(x=>x.id===el.dataset.sname),v=el.value.trim();if(!st||!v||v===st.body)return render();if(!needAs())return render();act(()=>rpc("sq_step_set",P({sid:el.dataset.sname,act:"edit",val:v})));return}
 if(el.matches("input[data-sdue]")){if(!needAs())return render();const st=D.steps.find(x=>x.id===el.dataset.sdue);if(!st||(st.due||"")===el.value)return;act(()=>rpc("sq_step_set",P({sid:el.dataset.sdue,act:"due",val:el.value})));return}
 if(el.matches("[data-tf]")){const tid=el.closest(".edit").dataset.tid,x=D.todos.find(y=>y.id===tid);if(!x)return;const f=el.dataset.tf,v=el.value.trim();if(v===String(x[f]??""))return;if(f==="title"&&!v)return render();
 if(!needAs())return render();act(()=>rpc("sq_todo_set",P({tid,field:f,val:v})));return}
