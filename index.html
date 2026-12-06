@@ -300,7 +300,7 @@ if(e.net)return banner("You're offline, so that didn't save. Try again when you'
 if(["22023","42501","P0002"].includes(e.code))return banner(e.message.charAt(0).toUpperCase()+e.message.slice(1)+".");
 banner("That didn't save. Try again.")};
 const act=async(fn,msg="Saved")=>{try{await fn();banner("");toast(msg);return true}catch(e){fail(e);return false}finally{await refresh(true)}};
-const needAs=()=>{if(me)return true;banner("Pick who you are in the bar at the top first.");window.scrollTo({top:0,behavior:"smooth"});return false};
+const needAs=()=>{if(me)return true;banner("Pick your name at the top first. Team view is read-only.");window.scrollTo({top:0,behavior:"smooth"});return false};
 
 /* ---------- job facts ---------- */
 const stepsOf=id=>D.steps.filter(s=>s.job===id).sort((a,b)=>a.ord-b.ord);
@@ -342,14 +342,17 @@ const jt=id=>(D.jobs.find(j=>j.id===id)||{}).title;
 const feed=fresh.slice(0,ui.more?60:8).map(u=>{const where=u.area==="money"?"Supplies":u.area==="ref"?"Reference":jt(u.job)||"A deleted job";
 return `<div class="lrow"${u.job&&jt(u.job)?` role="button" tabindex="0" data-go-job="${esc(u.job)}"`:u.area!=="job"?` role="button" tabindex="0" data-go-tab="${u.area==="ref"?"ref":"money"}"`:""}><span class="t" style="font-size:15px">${esc(where)}</span><span class="s">${esc(u.body)}</span><span class="r">${esc(okOwner(u.as_name)||"Someone")}<br><span style="font-weight:600;color:var(--muted)">${esc(when(u.at))}</span></span></div>`}).join("");
 h+=sec("h-new","What's new",fresh.length?`<button class="btn sm" type="button" data-act="seen">Mark all seen</button>`:"",
-fresh.length?`<div class="group">${feed}${fresh.length>8&&!ui.more?`<div class="lrow" role="button" tabindex="0" data-act="more"><span class="t" style="font-size:15px">Show ${fresh.length-8} more</span></div>`:""}</div>`:`<p class="hint">Nothing new from the others${seen?" since "+esc(when(seen)):""}.</p>`);
+fresh.length?`<div class="group">${feed}${fresh.length>8&&!ui.more?`<div class="lrow" role="button" tabindex="0" data-act="more"><span class="t" style="font-size:15px">Show ${fresh.length-8} more</span></div>`:""}</div>`:`<p class="hint">Nothing new${me?" from the others":""}${seen?" since "+esc(when(seen)):""}.</p>`);
 
 /* ready to close */
 const rvj=open.filter(j=>j.status==="review");
 if(rvj.length)h+=sec("h-rv","Ready to close",plural(rvj.length,"job"),`<p class="hint">Done, waiting for a second person to confirm and set what's next. Nothing closes on its own.</p><div class="group">${rvj.map(j=>lrow(j,canConfirm(j)?`<button class="btn pri" type="button" data-act="confirm" data-id="${esc(j.id)}">Confirm</button>`:`<span style="font-weight:600;color:var(--muted)">Marked by ${esc(okOwner(j.done_as)||"someone")}</span>`)).join("")}</div>`);
 
 /* my jobs */
-if(!me)h+=sec("h-mine","Your jobs","",`<p class="hint">Pick who you are at the top to see your jobs.</p>`);
+if(!me){const order=["Overdue","Today","This week","Later","No date","Waiting"];
+const body=order.map(b=>{const l=open.filter(j=>F.get(j.id).bucket===b).sort((a,c)=>(a.due||"9").localeCompare(c.due||"9")||TRACKS.indexOf(a.track)-TRACKS.indexOf(c.track)||(a.ord||0)-(c.ord||0));return l.length?`<div class="trk bkt">${b}</div>`+l.map(j=>lrow(j,okOwner(j.owner)||`<span style="color:var(--muted);font-weight:600">No owner</span>`)).join(""):""}).join("");
+const tl=open.filter(j=>j.status!=="review").length;
+h+=sec("h-mine","All open jobs",tl?plural(tl,"job"):"",tl?`<p class="hint">The whole team, top down. Pick your name at the top to see just yours and to make changes.</p><div class="group">${body}</div>`:`<p class="hint">No open jobs.</p>`)}
 else{const mine=open.filter(j=>j.owner===me);
 const order=["Overdue","Today","This week","Later","No date","Waiting","Ready to close"];
 const body=order.map(b=>{const l=mine.filter(j=>F.get(j.id).bucket===b).sort((a,c)=>(a.due||"9").localeCompare(c.due||"9"));return l.length?`<div class="trk bkt">${b}</div>`+l.map(j=>lrow(j,STATUS[j.status]||"")).join(""):""}).join("");
@@ -467,7 +470,7 @@ h+=`</div>`}
 $("t-ref").innerHTML=h};
 
 /* ---------- shell ---------- */
-const drawAs=()=>{$("asSeg").innerHTML=PEOPLE.map(p=>`<button type="button" data-as="${p}" aria-pressed="${me===p}">${p}</button>`).join("")};
+const drawAs=()=>{$("asSeg").innerHTML=[["","Team"],...PEOPLE.map(p=>[p,p])].map(([v,l])=>`<button type="button" data-as="${v}" aria-pressed="${me===v}">${l}</button>`).join("")};
 const renderTabs=()=>{
 const open=D.jobs.filter(j=>j.status!=="done");
 const fresh=seen?D.updates.filter(u=>Date.parse(u.at)>seen&&u.as_name!==me).length:0;
@@ -502,7 +505,7 @@ document.addEventListener("keydown",e=>{
 if(e.key==="Enter"&&e.target.matches("input[data-k],input[data-if]")){e.preventDefault();e.target.blur();return}
 if(e.key==="Enter"&&e.target.matches("input[data-fk^='st:']")){e.preventDefault();e.target.closest(".body").querySelector('[data-act="step-add"]').click();return}
 if((e.key==="Enter"||e.key===" ")&&e.target.matches(".lrow[role=button]")){e.preventDefault();e.target.click()}});
-$("asSeg").addEventListener("click",e=>{const b=e.target.closest("[data-as]");if(!b)return;me=b.dataset.as;keep("squier-as",me);drawAs();banner("");render()});
+$("asSeg").addEventListener("click",e=>{const b=e.target.closest("[data-as]");if(!b)return;me=PEOPLE.includes(b.dataset.as)?b.dataset.as:"";keep("squier-as",me);drawAs();banner("");render()});
 $("tabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(b)go(b.dataset.tab)});
 $("theme").addEventListener("click",()=>{const r=document.documentElement,t=r.dataset.theme||"auto",n=t==="auto"?"light":t==="light"?"dark":"auto";if(n==="auto")delete r.dataset.theme;else r.dataset.theme=n;keep("squier-theme",n);themeBtn()});
 
