@@ -210,6 +210,12 @@ details.job summary .pb{margin-top:8px}
 .steps .row.na .tick{opacity:.55}
 .sline{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .btn.na{margin-top:4px;min-height:34px}
+.tips{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin-top:6px}
+.tip{font-size:13px;font-weight:700;line-height:1.4;padding:3px 10px;border-radius:8px;cursor:pointer}
+.tip.watch{background:light-dark(#fff4cc,#3a3010);color:var(--watch)}
+.tip.howto{background:var(--bluebg);color:var(--blue)}
+.tip:hover{text-decoration:underline;text-underline-offset:3px}
+.stg{font-weight:700;color:var(--ink2);white-space:nowrap}
 </style>
 
 <style>
@@ -296,7 +302,7 @@ const okOwner=o=>PEOPLE.includes(o)?o:"";
 
 let pass=load("squier-pass")||"",me=load("squier-as");if(!PEOPLE.includes(me))me="";
 let tab=load("squier-tab");if(!TABS.some(t=>t[0]===tab))tab="now";
-let D={jobs:[],updates:[],steps:[],todos:[],items:[],builds:[],refs:[],today:""},rev=-1,loaded=false;
+let D={jobs:[],updates:[],steps:[],todos:[],items:[],builds:[],refs:[],stages:[],today:""},rev=-1,loaded=false;
 let person="all",showDone=load("squier-showdone")??true;
 let seen=load("squier-seen");
 const opened=new Set(load("squier-open")||[]);
@@ -324,6 +330,13 @@ const needAs=()=>{if(me)return true;banner("Pick your name at the top first. Tea
 
 /* ---------- job facts ---------- */
 const stepsOf=id=>D.steps.filter(s=>s.job===id).sort((a,b)=>a.ord-b.ord);
+const norm=s=>String(s??"").trim().toLowerCase();
+const PIN=["watch","howto"];
+const tipsFor=body=>D.refs.filter(r=>r.stage&&PIN.includes(r.kind)&&norm(r.stage)===norm(body)).sort((a,b)=>PIN.indexOf(a.kind)-PIN.indexOf(b.kind)||(a.ord||0)-(b.ord||0));
+const tipsHtml=body=>{const l=tipsFor(body);return l.length?`<div class="tips">${l.map(r=>`<span class="tip ${r.kind}" role="button" tabindex="0" data-go-ref="${esc(r.id)}">${r.kind==="watch"?"⚠ Watch out: ":"How-to: "}${esc(r.title)} ›</span>`).join("")}</div>`:""};
+const stageOpts=sel=>{const names=[];for(const n of [...D.stages.map(s=>s.name),...D.steps.map(s=>s.body)])if(n&&!names.some(x=>norm(x)===norm(n)))names.push(n);
+if(sel&&!names.some(x=>norm(x)===norm(sel)))names.push(sel);
+return '<option value="">No stage</option>'+names.map(n=>`<option${sel&&norm(n)===norm(sel)?" selected":""}>${esc(n)}</option>`).join("")};
 const stageLabel=j=>{const ss=stepsOf(j.id);if(!ss.length)return"No stages yet";const i=ss.findIndex(x=>!x.done);return i<0?"All stages done":`Stage ${i+1} of ${ss.length}: ${ss[i].body}`};
 const nextStep=j=>{const s=stepsOf(j.id).find(s=>!s.done);return s?s.body:(j.step||"")};
 const info=j=>{
@@ -397,7 +410,7 @@ const jobBody=j=>{const id=esc(j.id),st=j.status,ow=okOwner(j.owner),ss=stepsOf(
 const waitOpen=ui.wait[j.id]||st==="waiting";
 let h=`<div class="body">${j.detail?`<p class="note" style="margin:0 0 10px">${esc(j.detail)}</p>`:""}`;
 const se=ui.stEdit[j.id];
-h+=`<div class="hd" style="margin-top:0;display:flex;justify-content:space-between;align-items:center">Stages<button class="btn sm" type="button" data-act="st-edit">${se?"Done editing":"Edit stages"}</button></div><div class="steps">${ss.length?ss.map(s=>`<div class="row${s.na?" got na":s.done?" got":""}"><input class="tick" type="checkbox" data-step="${esc(s.id)}"${s.done?" checked":""} aria-label="${s.na?"N/A":"Done"}: ${esc(s.body)}"><div class="nm">${se?`<input type="text" data-sname="${esc(s.id)}" data-fk="sn:${esc(s.id)}" maxlength="160" value="${esc(s.body)}">`:`<span class="sb">${esc(s.body)}</span>`}${s.done?`<div class="note">${s.na?"N/A · marked by":"Done by"} ${esc(okOwner(s.done_as)||"someone")} · ${esc(when(s.done_at))}${s.due?" · was due "+md(s.due):""}</div>`:`<div class="sline"><label class="sdue${s.due&&D.today&&s.due<D.today?" od":""}">${s.due&&D.today&&s.due<D.today?"Overdue · due":"Due"}<input type="date" data-sdue="${esc(s.id)}" value="${esc(s.due||"")}"></label><button class="btn sm na" type="button" data-act="step-na" data-sid="${esc(s.id)}" aria-label="Mark N/A: ${esc(s.body)}">N/A</button></div>`}</div>${se?`<button class="btn x" type="button" data-act="step-del" data-arm="" data-sid="${esc(s.id)}" aria-label="Remove stage">✕</button>`:""}</div>`).join(""):`<div class="note" style="padding:6px 0">No stages yet. Add the first one.</div>`}</div>`;
+h+=`<div class="hd" style="margin-top:0;display:flex;justify-content:space-between;align-items:center">Stages<button class="btn sm" type="button" data-act="st-edit">${se?"Done editing":"Edit stages"}</button></div><div class="steps">${ss.length?ss.map(s=>`<div class="row${s.na?" got na":s.done?" got":""}"><input class="tick" type="checkbox" data-step="${esc(s.id)}"${s.done?" checked":""} aria-label="${s.na?"N/A":"Done"}: ${esc(s.body)}"><div class="nm">${se?`<input type="text" data-sname="${esc(s.id)}" data-fk="sn:${esc(s.id)}" maxlength="160" value="${esc(s.body)}">`:`<span class="sb">${esc(s.body)}</span>`}${s.done?`<div class="note">${s.na?"N/A · marked by":"Done by"} ${esc(okOwner(s.done_as)||"someone")} · ${esc(when(s.done_at))}${s.due?" · was due "+md(s.due):""}</div>`:`<div class="sline"><label class="sdue${s.due&&D.today&&s.due<D.today?" od":""}">${s.due&&D.today&&s.due<D.today?"Overdue · due":"Due"}<input type="date" data-sdue="${esc(s.id)}" value="${esc(s.due||"")}"></label><button class="btn sm na" type="button" data-act="step-na" data-sid="${esc(s.id)}" aria-label="Mark N/A: ${esc(s.body)}">N/A</button></div>${tipsHtml(s.body)}`}</div>${se?`<button class="btn x" type="button" data-act="step-del" data-arm="" data-sid="${esc(s.id)}" aria-label="Remove stage">✕</button>`:""}</div>`).join(""):`<div class="note" style="padding:6px 0">No stages yet. Add the first one.</div>`}</div>`;
 if(se)h+=`<div class="row2" style="margin-top:4px"><input type="text" data-fk="st:${id}" data-draft maxlength="160" placeholder="Add a stage at the end"><button class="btn" type="button" data-act="step-add">Add stage</button></div>`;
 if(ss.length&&ss.every(x=>x.done)&&st!=="review"&&st!=="done")h+=`<div class="callout rv"><b>All stages done.</b> Mark it Ready to close; someone else confirms.<div class="row2"><button class="btn pri" type="button" data-act="ready">Ready to close</button></div></div>`;
 h+=`<div class="fields" style="margin-top:14px">
@@ -503,6 +516,7 @@ $("t-money").innerHTML=h};
 /* ---------- Reference ---------- */
 const refRow=r=>{const k=r.kind,key="r:"+r.id;
 const sm=k==="decision"?`${esc(r.body)} <span style="white-space:nowrap">· ${esc(okOwner(r.updated_as)||"")} ${esc(when(r.updated_at).split(" ")[0])}</span>`:k==="howto"?`Last checked ${esc(when(r.updated_at).split(" ")[0])} · ${esc(okOwner(r.updated_as)||"someone")}`:k==="link"?esc((r.url.match(/^https:\/\/([^/]+)/)||[])[1]||r.body):esc(r.body);
+const smS=r.stage&&PIN.includes(k)?`<span class="stg">Stage: ${esc(r.stage)}</span> `:"";
 let b=`<div class="body">`;
 if(k==="question")b+=`<label class="f">Answer<textarea data-fk="ans:${esc(r.id)}" data-draft maxlength="2000" placeholder="What did we decide?"></textarea></label><div class="row2"><button class="btn pri" type="button" data-act="answer">Save answer</button></div><p class="note" style="margin:6px 0 12px">Saving moves it to Decisions, with who and the date.</p>`;
 if((k==="howto"||(r.body&&r.body.length>90))&&r.body)b+=`<p class="pre" style="margin:0 0 10px">${esc(r.body)}</p>`;
@@ -511,9 +525,10 @@ if(r.url)b+=`<p style="margin:0 0 12px"><a href="${esc(r.url)}" target="_blank" 
 b+=`<details class="mini" data-ok="re:${esc(r.id)}"${ok("re:"+r.id)}><summary>Edit</summary><div class="fields" style="margin-top:6px">
 <label class="f wide">Title<input type="text" data-rf="title" data-fk="re:${esc(r.id)}:t" maxlength="160" value="${esc(r.title)}"></label>
 <label class="f wide">${k==="question"?"Notes":k==="decision"?"Decision":"Details"}<textarea data-rf="body" data-fk="re:${esc(r.id)}:b" maxlength="2000">${esc(r.body)}</textarea></label>
+${PIN.includes(k)?`<label class="f wide">Show under stage<select data-rf="stage" data-fk="re:${esc(r.id)}:s">${stageOpts(r.stage)}</select></label>`:""}
 ${k==="link"||k==="howto"||r.url?`<label class="f wide">Link<input type="text" inputmode="url" data-rf="url" data-fk="re:${esc(r.id)}:u" value="${esc(r.url)}" placeholder="https://"></label>`:""}
 </div><div class="row2"><button class="btn" type="button" data-act="ref-save">Save changes</button><button class="btn del" type="button" data-act="ref-del" data-arm="Delete">Delete</button></div></details></div>`;
-return `<details data-rid="${esc(r.id)}" data-ok="${esc(key)}"${ok(key)}><summary><h3>${esc(r.title)}</h3><span class="sm">${sm}</span>${chev}</summary>${opened.has(key)?b:""}</details>`};
+return `<details data-rid="${esc(r.id)}" data-ok="${esc(key)}"${ok(key)}><summary><h3>${esc(r.title)}</h3><span class="sm">${smS}${sm}</span>${chev}</summary>${opened.has(key)?b:""}</details>`};
 const renderRef=()=>{
 let h=`<div class="sh"><h2>Reference</h2></div>`;
 for(const[k,label] of KINDS){const l=D.refs.filter(r=>r.kind===k);if(k==="decision")l.sort((a,b)=>Date.parse(b.updated_at)-Date.parse(a.updated_at));
@@ -522,6 +537,7 @@ if(ui.addRef[k])h+=`<div class="body" style="border-top:0;border-bottom:1px soli
 <label class="f wide">${k==="question"?"Question":"Title"}<input type="text" data-fk="ar:${k}:t" data-draft maxlength="160"></label>
 <label class="f wide">${k==="decision"?"Decision and why":"Details"}<textarea data-fk="ar:${k}:b" data-draft maxlength="2000"></textarea></label>
 ${k==="link"||k==="howto"?`<label class="f wide">Link<input type="text" inputmode="url" data-fk="ar:${k}:u" data-draft placeholder="https://"></label>`:""}
+${PIN.includes(k)?`<label class="f wide">Show under stage (optional)<select data-fk="ar:${k}:s">${stageOpts("")}</select></label><p class="note" style="margin:0">Pick a stage and it shows under that stage on every guitar.</p>`:""}
 </div><div class="row2"><button class="btn pri" type="button" data-act="ref-add" data-kind="${k}">Add</button><button class="btn" type="button" data-act="ref-cancel" data-kind="${k}">Cancel</button></div></div>`;
 h+=l.length?l.map(refRow).join(""):`<div class="empty">${k==="question"?"No open questions.":k==="decision"?"No decisions yet. Answered questions land here.":k==="howto"?"No how-tos yet. Write down a step that worked, so the next build goes faster.":k==="link"?"No links yet. Add suppliers, listings or brand files.":"Nothing here yet."}</div>`;
 h+=`</div>`}
@@ -564,7 +580,7 @@ document.addEventListener("keydown",e=>{
 if(e.key==="Enter"&&e.target.matches('[data-fk="at:t"]')){e.preventDefault();document.querySelector('[data-act="todo-add"]').click();return}
 if(e.key==="Enter"&&e.target.matches("input[data-k],input[data-if],input[data-tf],input[data-sname]")){e.preventDefault();e.target.blur();return}
 if(e.key==="Enter"&&e.target.matches("input[data-fk^='st:']")){e.preventDefault();e.target.closest(".body").querySelector('[data-act="step-add"]').click();return}
-if((e.key==="Enter"||e.key===" ")&&e.target.matches(".lrow[role=button]")){e.preventDefault();e.target.click()}});
+if((e.key==="Enter"||e.key===" ")&&e.target.matches(".lrow[role=button],.tip[role=button]")){e.preventDefault();e.target.click()}});
 $("asSeg").addEventListener("click",e=>{const b=e.target.closest("[data-as]");if(!b)return;me=PEOPLE.includes(b.dataset.as)?b.dataset.as:"";keep("squier-as",me);drawAs();banner("");render()});
 $("tabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(b)go(b.dataset.tab)});
 $("theme").addEventListener("click",()=>{const r=document.documentElement,t=r.dataset.theme||"auto",n=t==="auto"?"light":t==="light"?"dark":"auto";if(n==="auto")delete r.dataset.theme;else r.dataset.theme=n;keep("squier-theme",n);themeBtn()});
@@ -609,10 +625,10 @@ ready:()=>act(()=>rpc("sq_job_set",P({jid,field:"status",val:"review"})),"Marked
 "todo-add":()=>{const v=fv("at:t");if(!v)return;act(async()=>{await rpc("sq_todo_new",P({t:v,ow:fv("at:o"),d:fv("at:d"),jid:fv("at:j"),sec:fv("at:s")}));clearDraft("at:t");const el=document.querySelector('[data-fk="at:t"]');if(el)el.value=""},"To-do added")},
 "todo-del":()=>act(async()=>{await rpc("sq_todo_set",P({tid:b.dataset.tid,field:"del",val:""}));delete ui.todo[b.dataset.tid]},"To-do deleted"),
 "item-del":()=>act(async()=>{await rpc("sq_item_set",P({iid:b.dataset.iid,field:"del",val:""}));delete ui.item[b.dataset.iid]},"Item removed"),
-"ref-add":()=>{const k=b.dataset.kind,ti=fv(`ar:${k}:t`);if(!ti)return;act(async()=>{await rpc("sq_ref_add",P({k,t:ti,b:fv(`ar:${k}:b`),u:fv(`ar:${k}:u`)}));clearDraft(`ar:${k}:t`,`ar:${k}:b`,`ar:${k}:u`);ui.addRef[k]=false},"Added")},
+"ref-add":()=>{const k=b.dataset.kind,ti=fv(`ar:${k}:t`);if(!ti)return;act(async()=>{await rpc("sq_ref_new",P({k,t:ti,b:fv(`ar:${k}:b`),u:fv(`ar:${k}:u`),st:PIN.includes(k)?fv(`ar:${k}:s`):""}));clearDraft(`ar:${k}:t`,`ar:${k}:b`,`ar:${k}:u`);ui.addRef[k]=false},"Added")},
 answer:()=>{const v=fv("ans:"+rid);if(!v)return banner("Write the answer first.");act(async()=>{await rpc("sq_ref_set",P({rid,field:"answer",val:v}));clearDraft("ans:"+rid);opened.delete("r:"+rid)},"Saved to Decisions")},
 checked:()=>act(()=>rpc("sq_ref_set",P({rid,field:"checked",val:""})),"Marked as checked"),
-"ref-save":()=>{const r=D.refs.find(x=>x.id===rid);if(!r)return;const ch=[["title",fv(`re:${rid}:t`)],["body",fv(`re:${rid}:b`)],["url",document.querySelector(`[data-fk="re:${CSS.escape(rid)}:u"]`)?fv(`re:${rid}:u`):r.url]].filter(([f,v])=>v!==(r[f]||""));
+"ref-save":()=>{const r=D.refs.find(x=>x.id===rid);if(!r)return;const ch=[["title",fv(`re:${rid}:t`)],["body",fv(`re:${rid}:b`)],["url",document.querySelector(`[data-fk="re:${CSS.escape(rid)}:u"]`)?fv(`re:${rid}:u`):r.url],["stage",document.querySelector(`[data-fk="re:${CSS.escape(rid)}:s"]`)?fv(`re:${rid}:s`):r.stage||""]].filter(([f,v])=>v!==(r[f]||""));
 if(!ch.length)return toast("No changes");act(async()=>{for(const[f,v] of ch)await rpc("sq_ref_set",P({rid,field:f,val:v}))})},
 "ref-del":()=>act(async()=>{await rpc("sq_ref_set",P({rid,field:"del",val:""}));opened.delete("r:"+rid)},"Deleted")};
 if(run[a])run[a]()});
@@ -667,7 +683,7 @@ const refresh=async force=>{
 try{
 if(!force){const r=await rpc("sq_rev",{p:pass});if(r===rev){live("on","Live");return}}
 const d=await rpc("sq_load",{p:pass});rev=d.rev;
-D={jobs:d.jobs||[],updates:d.updates||[],steps:d.steps||[],todos:d.todos||[],items:d.items||[],builds:d.builds||[],refs:d.refs||[],today:d.today||""};
+D={jobs:d.jobs||[],updates:d.updates||[],steps:d.steps||[],todos:d.todos||[],items:d.items||[],builds:d.builds||[],refs:d.refs||[],stages:d.stages||[],today:d.today||""};
 if(seen==null){seen=Date.now();keep("squier-seen",seen)}
 loaded=true;live("on","Live");render();
 }catch(e){if(e.code==="28P01")return lockOut("Wrong passcode.");live("off","Offline")}};
