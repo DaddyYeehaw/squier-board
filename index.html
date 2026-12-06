@@ -10,7 +10,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 /* VOICE fun side hustle, still a three-person shop board you run from a phone
-   IDEA Garage Rock (Tristan 12/6/2026): amp-black stage, tolex header, each guitar's progress drawn as a fretboard
+   IDEA Garage Rock (Tristan 12/6/2026): amp-black stage, tolex header fading in from GO orange, each guitar's progress drawn as a fretboard
+   NEON INLAYS (Tristan 12/6/2026): each section, tab, person and build carries its own GO colour, with a glowing inlay dot
    PICTURE the guitar neck: frets light up GO orange as stages finish; strings twang on a tick
    COLOUR GO Car Wash: black / greys as backdrop, GO orange #f85800 accent, GO light blue #B3E8F4 ticks; light set too
    TYPE Anton (headings, upper case) + Inter 500-800 (everything else); sizes 12 14 16 18 24 32
@@ -25,6 +26,8 @@
 --watch:light-dark(#7d5900,#FFD23F);--watchbg:light-dark(#fff4cc,#3a3010);
 --band:#0b0b0c;--tabbg:light-dark(#ffffff,#0e0f10);--chk:light-dark(#0b6f8e,#B3E8F4);--chkink:light-dark(#ffffff,#0b0b0c);
 --hover:light-dark(#f4f6f7,#1d2023);--shadow:light-dark(0 4px 14px rgba(11,11,12,.07),0 8px 20px rgba(0,0,0,.45));
+--c-or:#f85800;--c-lb:#B3E8F4;--c-gr:#34C76A;--c-ye:#FFD23F;--c-re:#F2384F;
+--t-or:light-dark(#b83f00,#ff7a33);--t-lb:light-dark(#0b6f8e,#B3E8F4);--t-gr:light-dark(#1b733a,#34C76A);--t-ye:light-dark(#7d5900,#FFD23F);--t-re:light-dark(#b3261e,#ff6b7d);
 --font:Inter,"Segoe UI",system-ui,sans-serif;--disp:Anton,Impact,"Arial Narrow",sans-serif}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
@@ -40,7 +43,7 @@ h1,h2{font-family:var(--disp);font-weight:400;text-transform:uppercase;letter-sp
 .col{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 
 /* header: tolex band, orange edge */
-.top{background:repeating-linear-gradient(45deg,#141516 0 3px,#0b0b0c 3px 6px);color:#f4f6f7;margin-top:calc(-1*env(safe-area-inset-top,0px));padding:calc(env(safe-area-inset-top,0px) + 24px) 0 16px;border-bottom:2px solid var(--or)}
+.top{background:linear-gradient(100deg,#f85800 0%,#b33c00 38%,rgba(11,11,12,0) 78%),repeating-linear-gradient(45deg,#141516 0 3px,#0b0b0c 3px 6px);color:#f4f6f7;margin-top:calc(-1*env(safe-area-inset-top,0px));padding:calc(env(safe-area-inset-top,0px) + 24px) 0 16px}
 h1{font-size:32px}
 .bar-top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:#060607;color:#f4f6f7;border-bottom:1px solid #2c3034}
 .bar-top .col{display:flex;align-items:center;gap:12px;padding-block:8px}
@@ -93,12 +96,13 @@ details.done .pb>span{background:var(--chk)}
 .tag.keep{background:var(--bluebg);color:var(--blue)}
 .tag.use{color:var(--muted);box-shadow:inset 0 0 0 1px var(--line)}
 .st{grid-column:2;grid-row:1;justify-self:end;padding:2px 8px}
+.st{font-weight:800;padding:2px 12px}
 .st-todo{color:var(--muted);box-shadow:inset 0 0 0 1px var(--line)}
-.st-doing{background:var(--orbg);color:var(--ordk)}
-.st-stuck{background:var(--redbg);color:var(--red)}
-.st-done{background:var(--grnbg);color:var(--grn)}
-.st-waiting{background:var(--bluebg);color:var(--blue)}
-.st-review{background:var(--watchbg);color:var(--watch)}
+.st-doing{background:var(--c-or);color:#0b0b0c}
+.st-stuck{background:var(--c-re);color:#0b0b0c}
+.st-done{background:var(--c-gr);color:#0b0b0c}
+.st-waiting{background:var(--c-lb);color:#0b0b0c}
+.st-review{background:var(--c-ye);color:#0b0b0c}
 .own{grid-column:2;grid-row:2;justify-self:end;font-size:14px;font-weight:700;color:var(--ink2);white-space:nowrap}
 .own.none{color:var(--muted);font-weight:600}
 details.job.done h3{color:var(--muted);text-decoration:line-through}
@@ -125,13 +129,13 @@ details.job.done h3{color:var(--muted);text-decoration:line-through}
 .neck .nut{width:4px;flex:none;background:#efe6d2}
 .neck .fr{flex:1;border-right:1px solid #7d746b;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;transition:background .3s}
 .neck .fr:last-of-type{border-right:0}
-.neck .fr.on{background:var(--or)}
-.neck .fr.na{background:repeating-linear-gradient(135deg,rgba(248,88,0,.7) 0 3px,transparent 3px 6px)}
+.neck .fr.on{background:var(--bc,var(--or))}
+.neck .fr.na{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--bc,var(--or)) 70%,transparent) 0 3px,transparent 3px 6px)}
 .neck.big{position:relative;height:64px;border-radius:4px 12px 12px 4px;background:linear-gradient(180deg,#4a2c1c,#36200f 60%,#2b1a0c);box-shadow:0 6px 14px rgba(0,0,0,.35)}
 .neck.big .nut{width:8px}
 .neck.big .fr{border-right:2px solid #b9b4ad}
-.neck.big .fr.on{background:linear-gradient(180deg,rgba(248,88,0,.7),rgba(248,88,0,.32));box-shadow:inset 0 0 10px rgba(248,88,0,.9)}
-.neck.big .fr.na{background:repeating-linear-gradient(135deg,rgba(248,88,0,.45) 0 4px,transparent 4px 8px)}
+.neck.big .fr.on{background:linear-gradient(180deg,color-mix(in srgb,var(--bc,var(--or)) 72%,transparent),color-mix(in srgb,var(--bc,var(--or)) 32%,transparent));box-shadow:inset 0 0 10px var(--bc,var(--or))}
+.neck.big .fr.na{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--bc,var(--or)) 45%,transparent) 0 4px,transparent 4px 8px)}
 .neck.big .fr b{width:8px;height:8px;border-radius:50%;background:#e9e1cf;opacity:.85}
 .neck .strs{position:absolute;inset:8px 0 8px 8px;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}
 .neck .strs s{display:block;height:1px;background:linear-gradient(90deg,#d8d3cb,#9c968d)}
@@ -240,8 +244,8 @@ ul.warn svg{position:absolute;left:0;top:12px}
 .tabs .col{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
 .tabs button{font:800 12px var(--font);color:var(--muted);background:none;border:0;border-top:2px solid transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 4px;min-height:56px;cursor:pointer;position:relative;transition:color .2s}
 .tabs svg{width:24px;height:24px}
-.tabs button[aria-current=page]{color:var(--ink);border-top-color:var(--or)}
-.tabs button[aria-current=page] svg{color:var(--or)}
+.tabs svg{color:var(--tc)}
+.tabs button[aria-current=page]{color:var(--tct);border-top-color:var(--tc);background:linear-gradient(180deg,color-mix(in srgb,var(--tc) 16%,transparent),transparent)}
 .tabs .bd{position:absolute;top:4px;left:calc(50% + 8px);background:var(--or);color:#0b0b0c;font-size:12px;font-weight:800;min-width:18px;height:18px;border-radius:9px;padding:0 4px;line-height:18px;text-align:center}
 
 .toast{position:fixed;bottom:calc(80px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:999px;font-weight:700;font-size:14px;z-index:9;box-shadow:0 6px 20px rgba(0,0,0,.25);animation:rise .25s ease-out}
@@ -251,6 +255,21 @@ dialog form{padding:16px}
 dialog h3{font-family:var(--disp);font-weight:400;font-size:24px;text-transform:uppercase;line-height:1.1}
 dialog p{color:var(--muted);margin:8px 0 16px;font-size:14px}
 dialog .err{color:var(--red);font-weight:700;margin-top:12px}
+
+/* neon inlays: one GO colour per section, build, person and tab */
+.h-new{--sc:var(--c-lb);--sct:var(--t-lb)}.h-rv{--sc:var(--c-gr);--sct:var(--t-gr)}.h-mine{--sc:var(--c-or);--sct:var(--t-or)}.h-td{--sc:var(--c-ye);--sct:var(--t-ye)}.h-nudge{--sc:var(--c-re);--sct:var(--t-re)}
+.sec h2{display:flex;align-items:center;gap:8px;color:var(--sct,var(--ink))}
+.sec[class*=" h-"] h2::before{content:"";flex:none;width:12px;height:12px;border-radius:50%;background:var(--sc);box-shadow:0 0 12px var(--sc)}
+.sec[class*=" h-"] .group{border-color:color-mix(in srgb,var(--sc) 45%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--sc) 8%,var(--card)),var(--card) 40%);box-shadow:0 0 24px color-mix(in srgb,var(--sc) 16%,transparent),var(--shadow)}
+.b0{--bc:var(--c-or);--bct:var(--t-or)}.b1{--bc:var(--c-lb);--bct:var(--t-lb)}.b2{--bc:var(--c-gr);--bct:var(--t-gr)}.b3{--bc:var(--c-ye);--bct:var(--t-ye)}.b4{--bc:var(--c-re);--bct:var(--t-re)}
+.lrow.bc .t,details.job.bc summary h3{color:var(--bct)}
+details.job.bc.done summary h3{color:var(--muted)}
+.who [data-person=Tristan]{--pc:var(--c-or);--pct:var(--t-or)}.who [data-person=Brandon]{--pc:var(--c-lb);--pct:var(--t-lb)}.who [data-person=Lynda]{--pc:var(--c-gr);--pct:var(--t-gr)}
+.who button{border-top:4px solid var(--pc,var(--line))}
+.who b{color:var(--pct,var(--ink))}
+.tabs [data-tab=now]{--tc:var(--c-or);--tct:var(--t-or)}.tabs [data-tab=jobs]{--tc:var(--c-lb);--tct:var(--t-lb)}.tabs [data-tab=todo]{--tc:var(--c-ye);--tct:var(--t-ye)}.tabs [data-tab=money]{--tc:var(--c-gr);--tct:var(--t-gr)}.tabs [data-tab=ref]{--tc:var(--c-re);--tct:var(--t-re)}
+.btn.pri[data-act=confirm]{background:var(--c-gr);border-color:var(--c-gr);color:#0b0b0c;box-shadow:0 0 16px color-mix(in srgb,var(--c-gr) 50%,transparent)}
+.btn[data-act=nudge]{border-color:var(--c-re);color:var(--t-re)}
 
 /* motion: first-load rise, tick pop, fret flash, string twang */
 .intro .sec,.intro section>.group,.intro section>.who{animation:rise .5s cubic-bezier(.2,.8,.3,1) both}
@@ -338,6 +357,7 @@ const TABS=[["now","Now",'<path d="M12 3v3M12 18v3M3 12h3M18 12h3" stroke="curre
 ["money","Supplies",'<path d="M5 8h14l-1 12H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 10V7a3 3 0 0 1 6 0v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'],
 ["ref","Reference",'<path d="M5 4h10a4 4 0 0 1 4 4v12H9a4 4 0 0 1-4-4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 9h6M9 13h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>']];
 const DOTS=[2,4,6,8,14,16];
+const bcol=j=>{const i=D.jobs.slice().sort((a,b)=>TRACKS.indexOf(a.track)-TRACKS.indexOf(b.track)||(a.ord||0)-(b.ord||0)).findIndex(x=>x.id===j.id);return " bc b"+(Math.max(0,i)%5)};
 const popSid=()=>ui.pop&&Date.now()<ui.pop.until?ui.pop.sid:"";
 const neck=(ss,big)=>{const ps=popSid(),go=big&&ss.some(s=>s.id===ps);
 return `<div class="neck${big?" big":""}${go?" go":""}" aria-hidden="true"><i class="nut"></i>${ss.map((s,i)=>`<span class="fr${s.na?" na":s.done?" on":""}${s.id===ps?" pop":""}">${big&&DOTS.includes(i)?"<b></b>":""}${big&&i===11?"<b></b><b></b>":""}</span>`).join("")}${big?`<div class="strs">${"<s></s>".repeat(6)}</div>`:""}</div>${big?`<div class="neck-ends" aria-hidden="true"><span>${esc(ss[0].body)}</span><span>${esc(ss[ss.length-1].body)}</span></div>`:""}`};
@@ -417,8 +437,8 @@ const confirmer=j=>{const n=[...new Set([j.owner,j.done_as].filter(okOwner))];re
 
 /* ---------- rendering helpers ---------- */
 const lrow=(j,right)=>{const f=info(j);
-return `<div class="lrow" role="button" tabindex="0" data-go-job="${esc(j.id)}"><span class="t">${esc(j.title)}</span><span class="s"><span class="nx" style="color:var(--ordk);font-weight:700">${esc(stageLabel(j))}</span>${esc(quiet(j,f))}${flagsHtml(j,f)}</span><span class="r">${right??(okOwner(j.owner)||"Unassigned")}</span>${(()=>{const ss=stepsOf(j.id);return ss.length&&j.status!=="done"?`<span class="pb nk">${neck(ss)}</span>`:""})()}</div>`};
-const sec=(id,title,right,inner)=>`<section class="sec" aria-labelledby="${id}"><div class="sh"><h2 id="${id}">${title}</h2>${right?`<span>${right}</span>`:""}</div>${inner}</section>`;
+return `<div class="lrow${bcol(j)}" role="button" tabindex="0" data-go-job="${esc(j.id)}"><span class="t">${esc(j.title)}</span><span class="s"><span class="nx" style="color:var(--ordk);font-weight:700">${esc(stageLabel(j))}</span>${esc(quiet(j,f))}${flagsHtml(j,f)}</span><span class="r">${right??(okOwner(j.owner)||"Unassigned")}</span>${(()=>{const ss=stepsOf(j.id);return ss.length&&j.status!=="done"?`<span class="pb nk">${neck(ss)}</span>`:""})()}</div>`};
+const sec=(id,title,right,inner)=>`<section class="sec ${id}" aria-labelledby="${id}"><div class="sh"><h2 id="${id}">${title}</h2>${right?`<span>${right}</span>`:""}</div>${inner}</section>`;
 const ok=k=>opened.has(k)?" open":"";
 
 /* ---------- Now ---------- */
@@ -450,7 +470,7 @@ const tl=open.filter(j=>j.status!=="review").length;
 h+=sec("h-mine","All open jobs",tl?plural(tl,"job"):"",tl?`<div class="group">${body}</div>`:`<p class="hint">No open jobs.</p>`)}
 else{const mine=open.filter(j=>j.owner===me);
 const order=["Overdue","Today","This week","Later","No date","Waiting","Ready to close"];
-const body=order.map(b=>{const l=mine.filter(j=>F.get(j.id).bucket===b).sort((a,c)=>(F.get(a.id).due||"9").localeCompare(F.get(c.id).due||"9"));return l.length?`<div class="trk bkt">${b}</div>`+l.map(j=>lrow(j,STATUS[j.status]||"")).join(""):""}).join("");
+const body=order.map(b=>{const l=mine.filter(j=>F.get(j.id).bucket===b).sort((a,c)=>(F.get(a.id).due||"9").localeCompare(F.get(c.id).due||"9"));return l.length?`<div class="trk bkt">${b}</div>`+l.map(j=>lrow(j,STATUS[j.status]?`<span class="tag st st-${j.status}">${STATUS[j.status]}</span>`:"")).join(""):""}).join("");
 h+=sec("h-mine",`Your jobs, ${esc(me)}`,mine.length?plural(mine.length,"job"):"",mine.length?`<div class="group">${body}</div>`:`<p class="hint">Nothing on you right now.${un?` ${plural(un,"job")} ${un===1?"has":"have"} no owner.`:""}</p>`)}
 
 h+=nowTodos;
@@ -487,7 +507,7 @@ ${hist.length?`<button class="btn sm" type="button" data-act="hist" style="margi
 return h};
 const logLi=u=>`<li class="${u.kind==="change"?"chg":""}"><span class="meta"><b>${esc(okOwner(u.as_name)||"Someone")}</b> · ${esc(when(u.at))}</span>${esc(u.body)}</li>`;
 const jobRow=j=>{const f=info(j),st=STATUS[j.status]?j.status:"todo",ow=okOwner(j.owner),s=nextStep(j),ss=stepsOf(j.id),sn=ss.filter(x=>x.done).length;
-return `<details class="job${st==="done"?" done":""}" data-id="${esc(j.id)}" data-ok="j:${esc(j.id)}"${ok("j:"+j.id)}><summary><h3>${esc(j.title)}</h3><span class="sm">${st==="done"?"Done":`<span class="nx">${esc(stageLabel(j))}</span>`}${st!=="done"?esc(quiet(j,f)):""}${flagsHtml(j,f,false)}</span><span class="tag st st-${st}">${STATUS[st]}</span><span class="own${ow?"":" none"}">${ow||"Unassigned"}</span>${chev}${ss.length&&st!=="done"?`<div class="pb nk">${neck(ss)}</div>`:""}</summary>${opened.has("j:"+j.id)?jobBody(j):""}</details>`};
+return `<details class="job${bcol(j)}${st==="done"?" done":""}" data-id="${esc(j.id)}" data-ok="j:${esc(j.id)}"${ok("j:"+j.id)}><summary><h3>${esc(j.title)}</h3><span class="sm">${st==="done"?"Done":`<span class="nx">${esc(stageLabel(j))}</span>`}${st!=="done"?esc(quiet(j,f)):""}${flagsHtml(j,f,false)}</span><span class="tag st st-${st}">${STATUS[st]}</span><span class="own${ow?"":" none"}">${ow||"Unassigned"}</span>${chev}${ss.length&&st!=="done"?`<div class="pb nk">${neck(ss)}</div>`:""}</summary>${opened.has("j:"+j.id)?jobBody(j):""}</details>`};
 const renderJobs=()=>{
 const open=D.jobs.filter(j=>j.status!=="done");
 const cards=[...PEOPLE.map(p=>[p,p,open.filter(j=>j.owner===p).length]),["none","No owner",open.filter(j=>!okOwner(j.owner)).length]];
