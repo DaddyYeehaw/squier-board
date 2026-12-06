@@ -437,7 +437,7 @@ fresh.length?`<div class="group">${feed}${fresh.length>8&&!ui.more?`<div class="
 
 /* to-dos due soon (yours, or everyone's in Team view) */
 const tsoon=D.todos.filter(x=>!x.done&&(!me||x.owner===me)&&["Overdue","Today","This week"].includes(tInfo(x).bucket));
-const nowTodos=tsoon.length?sec("h-td",me?"Your to-dos":"To-dos due soon",plural(tsoon.length,"due"),`<div class="group">${todoList(tsoon)}</div>`):"";
+const nowTodos=tsoon.length?sec("h-td",me?"Your to-dos":"To-dos due soon",tsoon.length+" due",`<div class="group">${todoList(tsoon)}</div>`):"";
 
 /* ready to close */
 const rvj=open.filter(j=>j.status==="review");
