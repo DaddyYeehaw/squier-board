@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Squier Art Guitars</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a three-person shop board you run from a phone
+   IDEA the Daily Brief's look as a job board: one row per job, tap to open, owner + step on the row
+   PICTURE the job board itself, with a per-person count strip on top
+   COLOUR Daily Brief tokens: white / soft grey, ink #0b0b0c, GO orange #f85800, blue tags; dark set at night
+   TYPE Inter 500-900
+   LAYOUT one centred column (max 760px); black title band, sticky "posting as" bar, jobs then what we made */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f7,#15181b);--card:light-dark(#ffffff,#1c2024);--ink:light-dark(#0b0b0c,#eef1f3);--ink2:light-dark(#333333,#cfd4d8);--muted:light-dark(#686d71,#9aa2a8);--line:light-dark(#dcdfe1,#30363c);--or:#f85800;--ordk:light-dark(#c13f00,#ff7a33);--orbg:light-dark(#fdede6,#3b1f12);--blue:light-dark(#0e7c9e,#90d8e8);--bluebg:light-dark(#e6f6fa,#0f2c36);--grn:light-dark(#1d7a3e,#7fdc9c);--grnbg:light-dark(#e5f5ea,#12301d);--red:light-dark(#b3261e,#ff8a80);--redbg:light-dark(#fbe9e7,#3a1614);--watch:light-dark(#8a6300,#FFD23F);--band:light-dark(#0b0b0c,#000000);--chk:light-dark(#0b0b0c,#f85800);--soft:light-dark(#fcfcfd,#191d21);--font:Inter,"Segoe UI",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 var(--font);overflow-x:clip}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--band);z-index:6}
+::selection{background:var(--or);color:#0b0b0c}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-color:var(--or);text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px;border-radius:6px}
+h1,h2,h3{font-family:var(--font);margin:0}
+h1,h2{font-weight:900;letter-spacing:-.05em;line-height:.95;text-wrap:balance}
+h1::after,h2::after{content:".";color:var(--or)}
+.col{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top{background:var(--band);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding:calc(env(safe-area-inset-top,0px) + clamp(28px,5vw,44px)) 0 20px}
+h1{font-size:clamp(34px,6vw,50px)}
+.plan{margin:12px 0 0;color:#cfd4d8;max-width:54ch}
+.plan b{color:#fff;font-weight:800}
+.bar-top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--band);color:#fff;border-bottom:1px solid #24282c}
+.bar-top .col{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;padding-block:10px}
+.as{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.as small{font-size:13px;color:#9aa2a8;font-weight:600}
+.seg{display:inline-flex;background:#24282c;border-radius:999px;padding:3px}
+.seg button{font:700 14px var(--font);color:#cfd4d8;background:none;border:0;border-radius:999px;padding:6px 12px;cursor:pointer;min-height:36px}
+.seg button[aria-pressed=true]{background:var(--or);color:#0b0b0c}
+.live{font-size:13px;font-weight:700;color:#9aa2a8;display:inline-flex;align-items:center;gap:6px}
+.live i{width:8px;height:8px;border-radius:50%;background:#71767a}
+.live.on i{background:#3ddc84}
+.live.off i{background:#ff6b5e}
+main{padding-block:22px 8px}
+.sec{margin-bottom:28px}
+.sh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 2px 10px}
+h2{font-size:28px}
+.sh span{font-size:14px;color:var(--muted);font-weight:600;white-space:nowrap}
+.banner{background:var(--redbg);color:var(--red);border-radius:12px;padding:12px 14px;font-weight:600;margin-bottom:12px;font-size:15px}
+.who{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.who button{font:inherit;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;color:var(--ink);min-height:64px}
+.who button:hover{border-color:var(--or)}
+.who button[aria-pressed=true]{border-color:var(--or);box-shadow:inset 0 0 0 1px var(--or)}
+.who b{display:block;font-size:22px;font-weight:900;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.1}
+.who span{font-size:13px;color:var(--muted);font-weight:700}
+.group{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+details+details{border-top:1px solid var(--line)}
+summary{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) auto 20px;align-items:center;gap:4px 12px;padding:14px 16px;cursor:pointer;min-height:64px}
+summary::-webkit-details-marker{display:none}
+summary:hover{background:light-dark(#fafbfb,#20252a)}
+summary h3{font-size:17px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
+.sm{grid-column:1;font-size:14px;color:var(--muted)}
+.sm b{color:var(--ink);font-weight:800}
+.sm .nx{color:var(--ordk);font-weight:700}
+.amt{grid-column:2;grid-row:1 / span 2;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.amt small{display:block;font-size:12px;color:var(--muted);font-weight:600}
+.chev{grid-column:3;grid-row:1 / span 2;width:20px;height:20px;color:var(--muted)}
+details[open] .chev{transform:rotate(180deg)}
+@media(prefers-reduced-motion:no-preference){.chev{transition:transform .25s cubic-bezier(.16,1,.3,1)}}
+.pb{grid-column:1 / -1;height:4px;background:var(--line);border-radius:2px;overflow:hidden;margin-top:6px}
+.pb span{display:block;height:100%;background:var(--or)}
+details.done .pb span{background:var(--chk)}
+.body{padding:12px 16px 14px;border-top:1px solid var(--line);background:var(--soft)}
+.tag{display:inline-block;font-size:12px;font-weight:700;line-height:1.45;padding:0 8px;border-radius:999px;white-space:nowrap}
+.tag.keep{background:var(--bluebg);color:var(--blue)}
+.tag.use{color:var(--muted);box-shadow:inset 0 0 0 1px var(--line)}
+.st{grid-column:2;grid-row:1;justify-self:end}
+.st-todo{color:var(--muted);box-shadow:inset 0 0 0 1px var(--line)}
+.st-doing{background:var(--orbg);color:var(--ordk)}
+.st-stuck{background:var(--redbg);color:var(--red)}
+.st-done{background:var(--grnbg);color:var(--grn)}
+.own{grid-column:2;grid-row:2;justify-self:end;font-size:13px;font-weight:700;color:var(--ink2);white-space:nowrap}
+.own.none{color:var(--muted);font-weight:600}
+details.job.done h3{color:var(--muted);text-decoration:line-through}
+.trk{font-size:12px;font-weight:800;color:var(--muted);padding:10px 16px 6px;background:var(--bg);border-top:1px solid var(--line)}
+.trk:first-child{border-top:0}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fields .wide{grid-column:1 / -1}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:var(--muted)}
+input[type=text],select,textarea{font:500 16px var(--font);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-height:44px;width:100%}
+textarea{min-height:72px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--or);outline:none}
+.row2{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap;margin-top:10px}
+.row2 textarea,.row2 input{flex:1 1 220px}
+.btn{font:700 14px var(--font);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px;cursor:pointer;min-height:44px}
+.btn:hover{border-color:var(--or)}
+.btn.pri{background:var(--or);border-color:var(--or);color:#0b0b0c}
+.btn.del{color:var(--red)}
+.btn.del.arm{background:var(--red);border-color:var(--red);color:#fff}
+.btn:disabled{opacity:.5;cursor:default}
+.log{list-style:none;padding:0;margin:12px 0 0}
+.log li{border-top:1px solid var(--line);padding:8px 0;font-size:15px;color:var(--ink2);overflow-wrap:anywhere}
+.log li:first-child{border-top:0}
+.log .meta{display:block;font-size:13px;color:var(--muted);font-weight:600}
+.log .meta b{color:var(--ink);font-weight:800}
+.log li.chg{font-size:14px;color:var(--muted)}
+.hd{font-size:13px;font-weight:800;color:var(--muted);margin-top:14px}
+.empty{padding:18px 16px;color:var(--muted);font-size:15px}
+.foot-tools{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:12px}
+.row{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:2px 8px;border-top:1px solid var(--line);padding:8px 0}
+.row:first-child{border-top:0}
+.tick{appearance:none;width:24px;height:24px;margin:8px;border:2px solid var(--muted);border-radius:6px;cursor:pointer;display:grid;place-items:center;background:var(--card)}
+.tick:checked{background:var(--chk);border-color:var(--chk)}
+.tick:checked::after{content:"";width:6px;height:11px;border:solid light-dark(#fff,#0b0b0c);border-width:0 2.5px 2.5px 0;transform:translateY(-1px) rotate(45deg)}
+.nm a{font-weight:700}
+.row.got .nm,.row.got .pr{color:var(--muted)}
+.row.got .nm a{text-decoration:line-through}
+.meta2{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;margin-top:3px}
+.note{font-size:14px;color:var(--muted);font-weight:500}
+.pr{font-variant-numeric:tabular-nums;font-weight:800;white-space:nowrap;text-align:right}
+.pr em{font-style:normal;font-weight:500;font-size:12px;color:var(--muted);display:block}
+.legend{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin:-2px 2px 10px}
+.legend .tag{margin-right:4px}
+ul.warn{list-style:none;padding:0;margin:0}
+ul.warn li{padding:10px 0 10px 30px;border-top:1px solid var(--line);position:relative;color:var(--ink2)}
+ul.warn li:first-child{border-top:0}
+ul.warn svg{position:absolute;left:0;top:13px}
+dl{margin:0}
+dt{font-weight:700;padding-top:10px}
+dd{margin:2px 0 0;padding-bottom:10px;border-bottom:1px solid var(--line);color:var(--muted)}
+dd:last-child{border-bottom:0}
+dd b{color:var(--ink);font-weight:700}
+.foot{font-size:14px;color:var(--muted);padding-block:8px 40px}
+@media(max-width:560px){.who{grid-template-columns:repeat(2,minmax(0,1fr))}.fields{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+.gate{max-width:420px;margin:32px auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.gate h2{font-size:26px;margin-bottom:8px}
+.gate p{color:var(--muted);margin:0 0 14px;font-size:15px}
+.gate .err{color:var(--red);font-weight:700;margin-top:10px}
+</style>
+</head>
+<body>
+<header class="top"><div class="col">
+<h1>Squier Art Guitars</h1>
+<p class="plan">One-of-one art guitars on Squier bases. Build #1 costs about <b>$510</b> all in. About <b>$125</b> of that is gear you keep, so each build after runs about <b>$385</b>.</p>
+</div></header>
+<div class="bar-top"><div class="col">
+<span class="as"><small>Posting as</small><span class="seg" id="asSeg"></span></span>
+<span class="live" id="live"><i></i><span>Connecting…</span></span>
+</div></div>
+
+<main class="col">
+<form class="gate" id="gate" hidden>
+<h2 id="gTitle">Team passcode</h2>
+<p id="gText">Enter the team passcode to open the board.</p>
+<label class="f">Passcode<input type="password" id="gPass" autocomplete="current-password" required></label>
+<div class="row2"><button class="btn pri" type="submit" id="gBtn">Open board</button></div>
+<div class="err" id="gErr" hidden></div>
+</form>
+
+<div id="app" hidden>
+<div class="banner" id="banner" hidden></div>
+
+<section class="sec" aria-labelledby="h-jobs">
+<div class="sh"><h2 id="h-jobs">Jobs</h2><span id="jobCount"></span></div>
+<div class="who" id="who"></div>
+<div class="group" id="jobs"><div class="empty">Loading jobs…</div></div>
+<div class="foot-tools">
+<button class="btn" type="button" id="addOpen">+ Add a job</button>
+<button class="btn" type="button" id="showDone"></button>
+</div>
+<form class="group body" id="addForm" hidden style="margin-top:10px;border-radius:14px">
+<div class="fields">
+<label class="f wide">Job<input type="text" id="nTitle" maxlength="120" required></label>
+<label class="f">Track<select id="nTrack"><option>Build</option><option>Brand</option><option>Launch</option><option>Other</option></select></label>
+<label class="f">Owner<select id="nOwner"></select></label>
+</div>
+<div class="row2"><button class="btn pri" type="submit">Add job</button><button class="btn" type="button" id="addCancel">Cancel</button></div>
+</form>
+</section>
+
+<section class="sec" aria-labelledby="h-made">
+<div class="sh"><h2 id="h-made">What we made</h2><span id="shopCount"></span></div>
+<div class="legend"><span><span class="tag keep">Keep</span>gear you buy once</span><span><span class="tag use">Every build</span>used up, buy again</span><span>Left to buy <b id="left">~$509</b></span></div>
+<div class="group" id="groups"></div>
+<div class="group" id="notes" style="margin-top:12px">
+<details><summary><h3>Watch out</h3><span class="sm">5 safety and selling rules</span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+<div class="body"><ul class="warn" id="warn"></ul></div></details>
+<details><summary><h3>Open questions</h3><span class="sm"><span class="nx">Business name is still open</span> · 4 guesses to confirm</span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+<div class="body"><dl>
+<dt>Business name?</dt><dd><b>Open.</b> Blocks the logo, cards and website.</dd>
+<dt>Which guitar for build #1?</dt><dd>Guess: <b>Sonic Strat</b></dd>
+<dt>What tools do you already own?</dt><dd>Guess: <b>screwdrivers and hex keys</b>, which takes about $20 off the list</dd>
+<dt>Where will you spray?</dt><dd>Guess: <b>garage or outside, with airflow</b></dd>
+<dt>Budget for build #1?</dt><dd>Guess: <b>about $500</b></dd>
+</dl></div></details>
+</div>
+</section>
+
+<p class="foot">Jobs, updates and bought ticks are shared and refresh every few seconds. Prices come from store listings on 12/6/2026 and change often; "est." means no price was listed. <button class="btn" type="button" id="lock" style="margin-left:8px">Lock this device</button></p>
+</div>
+</main>
+
+<script>
+{
+const SB_URL="https://zeaktsarlbkglxprihpf.supabase.co",SB_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InplYWt0c2FybGJrZ2x4cHJpaHBmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1MjUwOTIsImV4cCI6MjExMjEwMTA5Mn0.MbEWAZjiouJEoLj7xR2PjpDd3O0KicYkWu1EGzbgyLg";
+const PEOPLE=["Tristan","Brandon","Lynda"];
+const STATUS={todo:"To do",doing:"Doing",stuck:"Stuck",done:"Done"};
+const TRACKS=["Build","Brand","Launch","Other"];
+const HD="https://www.homedepot.com/p/";
+const groups=[
+{id:"c-guitar",g:"The guitar",items:[{id:"i1",n:"Squier Sonic Strat HT",u:"https://www.sweetwater.com/store/detail/StratSnHTAW",p:250,k:0,note:"Sometimes about $200 on sale; used ones cost less."}]},
+{id:"c-prep",g:"Strip and prep",items:[
+{id:"i2",n:"Husky 8-in-1 screwdriver",u:HD+"100074336",p:10,e:1,k:1},
+{id:"i3",n:"Sandpaper 100–220",u:HD+"3M-9-in-x-11-in-100-150-220-Grit-Medium-Fine-and-Very-Fine-Aluminum-Oxide-Sand-Paper-5-Sheets-Pack-9005NA/203783586",p:6,e:1,k:0},
+{id:"i4",n:"Sandpaper 320–800 wet/dry",u:HD+"3M-Wetordry-3-2-3-in-x-9-in-320-400-600-and-800-Assorted-Grit-Sandpaper-5-Pack-03024/303173633",p:4,k:0},
+{id:"i5",n:"FrogTape painter's tape",u:HD+"FrogTape-Multi-Surface-1-41-in-x-60-yds-Painter-s-Tape-with-PaintBlock-240103/202391340",p:8,e:1,k:0},
+{id:"i6",n:"Tack cloth, 6-pack",u:HD+"TRIMACO-18-in-x-36-in-Tack-Cloth-6-Pack-10506/205754754",p:9,k:0},
+{id:"i7",n:"Filler primer, 2 cans",u:HD+"Rust-Oleum-Automotive-12-oz-Flat-Gray-Filler-Primer-Spray-249279/202097276",p:18,k:0}]},
+{id:"c-paint",g:"Paint",items:[
+{id:"i8",n:"Base color spray, 2 cans",u:HD+"Rust-Oleum-Painter-s-Touch-2X-12-oz-Gloss-Black-General-Purpose-Spray-Paint-334026/307244831",p:14,k:0},
+{id:"i9",n:"Posca paint markers, 8-pack",u:"https://www.hobbylobby.com/art-supplies/drawing-illustration/markers/basic-color-posca-pc-5m-paint-markers---8-piece-set/p/81095039",p:21,k:1},
+{id:"i10",n:"Liquitex acrylics, 12 colors",u:"https://www.dickblick.com/items/liquitex-basics-acrylic-set-set-of-12-assorted-colors-4-oz-tubes/",p:25,e:1,k:1,note:"Brushes not included."}]},
+{id:"c-clear",g:"Clear coat and safety",items:[
+{id:"i11",n:"SprayMax 2K clear, 2 cans",u:"https://www.walmart.com/ip/U-S-Chemical-and-Plastics-2K-Glamour-High-Gloss-Clear-Coat-Aerosol-11-8-oz-3680061/111198031",p:65,k:0},
+{id:"i12",n:"3M paint respirator",u:HD+"3M-OV-P95-Paint-Project-Reusable-Respirator-Mask-Size-Medium-6211PA1-A/100653900",p:30,e:1,k:1},
+{id:"i13",n:"Nitrile gloves, 40-pack",u:HD+"HDX-Pop-N-Go-Disposable-Nitrile-Gloves-40-Count-104813700/311808591",p:13,k:1},
+{id:"i14",n:"3M safety glasses",u:HD+"3M-SecureFit-400-Clear-Anti-Fog-Safety-Glasses-SF400C-LV-4-PS/300575488",p:6,k:1}]},
+{id:"c-finish",g:"Rebuild and finish",items:[
+{id:"i15",n:"Dunlop polish + cloth",u:"https://www.sweetwater.com/store/detail/654C",p:11,k:1},
+{id:"i16",n:"Ernie Ball strings",u:"https://www.sweetwater.com/store/detail/EB2221",p:9,k:0},
+{id:"i17",n:"Husky hex key set",u:HD+"Husky-SAE-Metric-Folding-Hex-Key-Set-17-Piece-HFHKSM17PC/202934904",p:10,e:1,k:1}]}
+];
+const warns=["2K clear is toxic to breathe. Wear the respirator and gloves, and spray in open air.","Let the base paint cure first (Rust-Oleum says 7–10 days) and test the clear on scrap, or it can wrinkle.","Markers and acrylics need clear coat over them, or they rub off.","Don't paint licensed characters or band logos on guitars you sell.","Sell it as a modified Squier, never as a Fender."];
+const icon='<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 1.5 17 16H1Z" fill="none" stroke="var(--watch)" stroke-width="2" stroke-linejoin="round"/><path d="M9 7v4" stroke="var(--watch)" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="13.4" r="1.1" fill="var(--watch)"/></svg>';
+const chev='<svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+document.getElementById("warn").innerHTML=warns.map(w=>`<li>${icon}${w}</li>`).join('');
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=n=>"$"+n.toLocaleString("en-US");
+const load=k=>{try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}};
+const keep=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const when=t=>{if(!t)return"";const d=new Date(t);if(isNaN(d))return"";return d.toLocaleDateString("en-US",{month:"numeric",day:"numeric"})+" "+d.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"})};
+const okOwner=o=>PEOPLE.includes(o)?o:"";
+const okStatus=s=>STATUS[s]?s:"todo";
+
+let pass=load("squier-pass")||"",me=load("squier-as");if(!PEOPLE.includes(me))me="";
+let filter="all",showDone=load("squier-showdone")??true,open=load("squier-open-jobs")||{};
+let jobs=[],ups=[],buys={},rev=-1,loaded=false;
+
+const rpc=async(fn,args={})=>{
+const r=await fetch(`${SB_URL}/rest/v1/rpc/${fn}`,{method:"POST",headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json"},body:JSON.stringify(args)});
+const t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch(e){}
+if(!r.ok){const e=new Error((j&&j.message)||"Request failed");e.code=j&&j.code;throw e}
+return j};
+const P=a=>({p:pass,...a});
+
+const live=(cls,txt)=>{const l=$("live");l.className="live "+cls;l.lastElementChild.textContent=txt};
+const banner=t=>{const b=$("banner");b.hidden=!t;b.textContent=t||""};
+
+const drawAs=()=>{$("asSeg").innerHTML=PEOPLE.map(p=>`<button type="button" data-as="${p}" aria-pressed="${me===p}">${p}</button>`).join('')};
+$("asSeg").addEventListener("click",e=>{const b=e.target.closest("[data-as]");if(!b)return;me=b.dataset.as;keep("squier-as",me);drawAs();banner("")});
+$("nOwner").innerHTML='<option value="">Unassigned</option>'+PEOPLE.map(p=>`<option>${p}</option>`).join('');
+const needAs=()=>{if(me)return true;banner("Pick who you are in the bar at the top first.");window.scrollTo({top:0,behavior:"smooth"});return false};
+
+const drawWho=()=>{
+const act=jobs.filter(j=>j.status!=="done");
+const cards=[...PEOPLE.map(p=>[p,p,act.filter(j=>j.owner===p).length]),["none","Unassigned",act.filter(j=>!j.owner).length]];
+$("who").innerHTML=cards.map(c=>`<button type="button" data-f="${c[0]}" aria-pressed="${filter===c[0]}"><b>${c[2]}</b><span>${esc(c[1])}</span></button>`).join('');
+};
+$("who").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b)return;filter=filter===b.dataset.f?"all":b.dataset.f;drawJobs()});
+
+const jobRow=j=>{
+const st=okStatus(j.status),ow=okOwner(j.owner),mine=ups.filter(u=>u.job===j.id);
+const last=mine[0];
+const sm=j.step?`<span class="nx">Now: ${esc(j.step)}</span>`:"No current step set";
+return `<details class="job${st==="done"?" done":""}" data-id="${esc(j.id)}"${open[j.id]?" open":""}><summary><h3>${esc(j.title)}</h3><span class="sm">${sm}${last?` · ${esc(when(last.at))}`:""}</span><span class="tag st st-${st}">${STATUS[st]}</span><span class="own${ow?"":" none"}">${ow?esc(ow):"Unassigned"}</span>${chev}</summary>
+<div class="body">${j.detail?`<p class="note" style="margin:0 0 10px">${esc(j.detail)}</p>`:""}
+<div class="fields">
+<label class="f">Owner<select data-k="owner"><option value="">Unassigned</option>${PEOPLE.map(p=>`<option${p===ow?" selected":""}>${p}</option>`).join('')}</select></label>
+<label class="f">Status<select data-k="status">${Object.entries(STATUS).map(([k,v])=>`<option value="${k}"${k===st?" selected":""}>${v}</option>`).join('')}</select></label>
+<label class="f wide">Current step<input type="text" data-k="step" maxlength="160" value="${esc(j.step)}" placeholder="What's happening on this job right now"></label>
+</div>
+<div class="hd">Updates</div>
+<div class="row2"><textarea data-k="note" maxlength="1000" placeholder="Add an update"></textarea><button class="btn pri" type="button" data-act="post">Post</button></div>
+<ul class="log">${mine.length?mine.map(u=>`<li class="${u.kind==="change"?"chg":""}"><span class="meta"><b>${esc(okOwner(u.as_name)||"Someone")}</b> · ${esc(when(u.at))}</span>${esc(u.body)}</li>`).join(''):'<li class="chg">No updates yet.</li>'}</ul>
+<div class="row2"><label class="f" style="flex:1 1 160px">Job name<input type="text" data-k="title" maxlength="120" value="${esc(j.title)}"></label><button class="btn del" type="button" data-act="del" style="margin-top:21px">Delete job</button></div>
+</div></details>`};
+
+const drawJobs=()=>{
+drawWho();
+let list=jobs.slice().sort((a,b)=>TRACKS.indexOf(a.track)-TRACKS.indexOf(b.track)||(a.ord||0)-(b.ord||0));
+if(filter==="none")list=list.filter(j=>!okOwner(j.owner));else if(filter!=="all")list=list.filter(j=>j.owner===filter);
+const doneN=list.filter(j=>j.status==="done").length;
+if(!showDone)list=list.filter(j=>j.status!=="done");
+$("showDone").textContent=showDone?"Hide done jobs":`Show done jobs (${doneN})`;
+const dn=jobs.filter(j=>j.status==="done").length;
+$("jobCount").textContent=loaded?`${dn} of ${jobs.length} done${filter!=="all"?" · "+(filter==="none"?"Unassigned":filter)+" only":""}`:"";
+const box=$("jobs");
+if(!loaded)return;
+if(!list.length){box.innerHTML=`<div class="empty">${jobs.length?"No jobs here.":"No jobs yet. Add the first one below."}</div>`;return}
+let html="",cur=null;
+for(const j of list){const t=TRACKS.includes(j.track)?j.track:"Other";if(t!==cur){cur=t;html+=`<div class="trk">${t==="Build"||t==="Brand"?t+" track":t}</div>`}html+=jobRow(j)}
+const a=document.activeElement,kf=a&&box.contains(a)&&a.matches("textarea,input")?{id:a.closest("details")?.dataset.id,k:a.dataset.k,v:a.value}:null;
+box.innerHTML=html;
+if(kf){const el=box.querySelector(`details[data-id="${CSS.escape(kf.id||"")}"] [data-k="${kf.k}"]`);if(el){el.value=kf.v;el.focus()}}
+};
+$("showDone").addEventListener("click",()=>{showDone=!showDone;keep("squier-showdone",showDone);drawJobs()});
+
+const fail=e=>{if(e.code==="28P01"){lockOut("The passcode changed. Enter the new one.")}else banner("That didn't save. Check your connection and try again.")};
+const act=async fn=>{try{await fn();banner("");await refresh(true)}catch(e){fail(e);await refresh(true)}};
+
+const box=$("jobs");
+box.addEventListener("change",e=>{const el=e.target;if(!el.matches("select[data-k],input[data-k]"))return;const id=el.closest("details").dataset.id;
+const j=jobs.find(x=>x.id===id),v=el.value.trim();if(!j||(j[el.dataset.k]??"")===v)return;if(!needAs())return drawJobs();
+if(el.dataset.k==="title"&&!v)return drawJobs();
+act(()=>rpc("sq_job_set",P({jid:id,field:el.dataset.k,val:v,who:me})))});
+box.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches("input[data-k]")){e.preventDefault();e.target.blur()}});
+box.addEventListener("toggle",e=>{const d=e.target;if(!d.matches("details.job"))return;open[d.dataset.id]=d.open?1:0;keep("squier-open-jobs",open)},true);
+box.addEventListener("click",e=>{
+const b=e.target.closest("[data-act]");if(!b)return;const d=b.closest("details"),id=d.dataset.id;
+if(!needAs())return;
+if(b.dataset.act==="post"){const ta=d.querySelector("textarea"),t=ta.value.trim();if(!t)return ta.focus();b.disabled=true;
+act(async()=>{await rpc("sq_post",P({jid:id,msg:t,who:me}));ta.value=""}).finally(()=>{b.disabled=false})}
+if(b.dataset.act==="del"){if(!b.classList.contains("arm")){b.classList.add("arm");b.textContent="Tap again to delete";setTimeout(()=>{b.classList.remove("arm");b.textContent="Delete job"},4000);return}
+act(()=>rpc("sq_job_del",P({jid:id,who:me})))}
+});
+
+$("addOpen").addEventListener("click",()=>{$("addForm").hidden=false;$("nTitle").focus()});
+$("addCancel").addEventListener("click",()=>{$("addForm").hidden=true});
+$("addForm").addEventListener("submit",e=>{e.preventDefault();if(!needAs())return;const t=$("nTitle").value.trim();if(!t)return;
+act(async()=>{const nid=await rpc("sq_job_add",P({t,tr:$("nTrack").value,ow:$("nOwner").value,who:me}));open[nid]=1;keep("squier-open-jobs",open);$("nTitle").value="";$("addForm").hidden=true})});
+
+const openShop=new Set();
+const drawShop=()=>{let left=0,cnt=0,got=0;
+$("groups").innerHTML=groups.map((g,gi)=>{const sub=g.items.reduce((a,i)=>a+i.p,0),h=g.items.filter(i=>buys[i.id]).length,n=g.items.length;cnt+=n;got+=h;
+const rem=g.items.filter(i=>!buys[i.id]).reduce((a,i)=>a+i.p,0);
+return `<details class="${h===n?"done":""}"${openShop.has(gi)?" open":""}><summary><h3>${gi+1}. ${esc(g.g)}</h3><span class="sm">${h===n?"<b>All bought</b>":`<b>${h}</b> of ${n} bought`}</span><span class="amt">~${money(h===n?sub:rem)}<small>${h===n?"spent":h?"left":"total"}</small></span>${chev}<div class="pb" aria-hidden="true"><span style="width:${Math.round(h/n*100)}%"></span></div></summary><div class="body" style="padding-block:0 8px">`+
+g.items.map(i=>{const b=buys[i.id];if(!b)left+=i.p;
+return `<div class="row${b?" got":""}"><input class="tick" type="checkbox" data-id="${i.id}" ${b?"checked":""} aria-label="Bought ${esc(i.n)}"><div class="nm"><a href="${esc(i.u)}" target="_blank" rel="noopener">${esc(i.n)}</a><div class="meta2"><span class="tag ${i.k?"keep":"use"}">${i.k?"Keep":"Every build"}</span>${b?`<span class="note">Bought · ${esc(okOwner(b.as_name)||"Someone")} ${esc(when(b.at))}</span>`:i.note?`<span class="note">${esc(i.note)}</span>`:""}</div></div><div class="pr">~${money(i.p)}${i.e?"<em>est.</em>":""}</div></div>`}).join('')+'</div></details>'}).join('');
+$("left").textContent="~"+money(left);
+$("shopCount").textContent=`${got} of ${cnt} bought`;
+};
+$("groups").addEventListener("toggle",e=>{const d=e.target;const i=[...$("groups").children].indexOf(d);d.open?openShop.add(i):openShop.delete(i)},true);
+$("groups").addEventListener("change",e=>{const c=e.target.closest(".tick");if(!c)return;if(!needAs()){c.checked=!c.checked;return}
+act(()=>rpc("sq_buy",P({it:c.dataset.id,got:c.checked,who:me})))});
+
+const refresh=async force=>{
+try{
+if(!force){const r=await rpc("sq_rev",P());if(r===rev){live("on","Live");return}}
+const d=await rpc("sq_load",P());rev=d.rev;jobs=d.jobs||[];ups=d.updates||[];buys={};(d.buys||[]).forEach(b=>{buys[b.item]=b});
+loaded=true;live("on","Live");drawJobs();drawShop();
+}catch(e){if(e.code==="28P01")return lockOut("Wrong passcode.");live("off","Offline")}
+};
+
+let timer=null;
+const startApp=()=>{$("gate").hidden=true;$("app").hidden=false;drawAs();drawShop();drawJobs();refresh(true);
+clearInterval(timer);timer=setInterval(()=>{if(!document.hidden)refresh(false)},4000)};
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!$("app").hidden)refresh(false)});
+
+let setting=false;
+const lockOut=msg=>{clearInterval(timer);pass="";keep("squier-pass","");$("app").hidden=true;showGate(msg)};
+const showGate=async msg=>{
+$("gate").hidden=false;live("off","Locked");
+const e=$("gErr");e.hidden=!msg;e.textContent=msg||"";
+try{setting=!(await rpc("sq_has_pass"))}catch(err){setting=false;e.hidden=false;e.textContent="Can't reach the board right now. Try again in a minute."}
+$("gTitle").textContent=setting?"Set the team passcode":"Team passcode";
+$("gText").textContent=setting?"First open: pick the passcode Brandon and Lynda will use. At least 6 characters. This can only be set once from here.":"Enter the team passcode to open the board.";
+$("gBtn").textContent=setting?"Set passcode":"Open board";
+$("gPass").autocomplete=setting?"new-password":"current-password";
+$("gPass").focus()};
+$("gate").addEventListener("submit",async ev=>{ev.preventDefault();const v=$("gPass").value,e=$("gErr");e.hidden=true;
+try{
+if(setting){await rpc("sq_set_pass",{p:v})}
+const ok=await rpc("sq_rev",{p:v}).then(()=>true,err=>{if(err.code==="28P01")return false;throw err});
+if(!ok){e.hidden=false;e.textContent="Wrong passcode.";return}
+pass=v;keep("squier-pass",v);$("gPass").value="";startApp();
+}catch(err){e.hidden=false;e.textContent=err.message||"Something went wrong. Try again."}});
+$("lock").addEventListener("click",()=>lockOut(""));
+
+drawAs();
+if(pass)startApp();else showGate("");
+}
+</script>
+</body>
+</html>
