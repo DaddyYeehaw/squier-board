@@ -136,7 +136,7 @@ dd b{color:var(--ink);font-weight:700}
 .foot{font-size:14px;color:var(--muted);padding-block:8px 40px}
 @media(max-width:560px){.who{grid-template-columns:repeat(2,minmax(0,1fr))}.fields{grid-template-columns:minmax(0,1fr)}}
 
-/* Round 1 (12/6/2026): bottom tabs, count line, flags, steps, dialog, money tiles */
+/* Round 1 (12/6/2026): bottom tabs, count line, flags, steps, dialog */
 body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:7;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
 .tabs .col{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -176,11 +176,6 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
 .steps .nm{font-weight:600}
 .steps .row.got .sb{text-decoration:line-through;color:var(--muted)}
 .edit{grid-column:1 / -1;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;margin:6px 0 4px}
-.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
-.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
-.tile b{display:block;font-size:24px;font-weight:900;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.15}
-.tile span{font-size:13px;color:var(--ink2);font-weight:700}
-.tile small{display:block;font-size:12px;color:var(--muted);font-weight:600}
 .pre{white-space:pre-wrap;overflow-wrap:anywhere}
 .toast{position:fixed;bottom:calc(84px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:999px;font-weight:700;font-size:14px;z-index:9;pointer-events:none}
 dialog{border:0;border-radius:16px;padding:0;width:min(520px,calc(100vw - 24px));background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
@@ -262,7 +257,7 @@ const KINDS=[["question","Open questions"],["decision","Decisions"],["watch","Wa
 const KIND1={question:"question",decision:"decision",watch:"watch-out",howto:"how-to",link:"link"};
 const TABS=[["now","Now",'<path d="M12 3v3M12 18v3M3 12h3M18 12h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="2"/>'],
 ["jobs","Jobs",'<rect x="4" y="4" width="16" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 9h8M8 13h8M8 17h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'],
-["money","Money",'<path d="M12 3v18M16.5 7.5c0-1.7-2-3-4.5-3s-4.5 1.3-4.5 3 2 2.6 4.5 3 4.5 1.3 4.5 3-2 3-4.5 3-4.5-1.3-4.5-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'],
+["money","Supplies",'<path d="M5 8h14l-1 12H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 10V7a3 3 0 0 1 6 0v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'],
 ["ref","Reference",'<path d="M5 4h10a4 4 0 0 1 4 4v12H9a4 4 0 0 1-4-4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 9h6M9 13h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>']];
 const chev='<svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
@@ -344,7 +339,7 @@ let h="";
 /* new since last visit */
 const fresh=seen?D.updates.filter(u=>Date.parse(u.at)>seen&&u.as_name!==me):[];
 const jt=id=>(D.jobs.find(j=>j.id===id)||{}).title;
-const feed=fresh.slice(0,ui.more?60:8).map(u=>{const where=u.area==="money"?"Money":u.area==="ref"?"Reference":jt(u.job)||"A deleted job";
+const feed=fresh.slice(0,ui.more?60:8).map(u=>{const where=u.area==="money"?"Supplies":u.area==="ref"?"Reference":jt(u.job)||"A deleted job";
 return `<div class="lrow"${u.job&&jt(u.job)?` role="button" tabindex="0" data-go-job="${esc(u.job)}"`:u.area!=="job"?` role="button" tabindex="0" data-go-tab="${u.area==="ref"?"ref":"money"}"`:""}><span class="t" style="font-size:15px">${esc(where)}</span><span class="s">${esc(u.body)}</span><span class="r">${esc(okOwner(u.as_name)||"Someone")}<br><span style="font-weight:600;color:var(--muted)">${esc(when(u.at))}</span></span></div>`}).join("");
 h+=sec("h-new","What's new",fresh.length?`<button class="btn sm" type="button" data-act="seen">Mark all seen</button>`:"",
 fresh.length?`<div class="group">${feed}${fresh.length>8&&!ui.more?`<div class="lrow" role="button" tabindex="0" data-act="more"><span class="t" style="font-size:15px">Show ${fresh.length-8} more</span></div>`:""}</div>`:`<p class="hint">Nothing new from the others${seen?" since "+esc(when(seen)):""}.</p>`);
@@ -414,29 +409,14 @@ $("t-jobs").innerHTML=h};
 /* ---------- Money ---------- */
 const cost=i=>i.paid!=null?num(i.paid):num(i.price);
 const renderMoney=()=>{
-const b=D.builds.find(x=>x.n===1)||{n:1,hours:0,ask:null,sold:null};
-const per=D.items.filter(i=>!i.keep),kp=D.items.filter(i=>i.keep);
-const sum=l=>l.reduce((a,i)=>a+(cost(i)||0),0),est=l=>l.some(i=>i.paid==null);
-const c=sum(per),k=sum(kp),base=num(b.sold)??num(b.ask),mg=base==null?null:base-c;
-const tilde=l=>est(l)?"~":"";
-let h=`<div class="sh"><h2>Build #1</h2><span>${per.filter(i=>i.paid!=null).length} of ${per.length} prices paid</span></div>
-<div class="tiles">
-<div class="tile"><span>Cost per build</span><b>${tilde(per)}${money(c)}</b><small>Guitar + used-up supplies</small></div>
-<div class="tile"><span>Keep gear</span><b>${tilde(kp)}${money(k)}</b><small>One-time, not per build</small></div>
-<div class="tile"><span>Hours</span><b>${Number(b.hours||0).toLocaleString("en-US")} h</b><small>Logged so far</small></div>
-<div class="tile"><span>Margin</span><b>${mg==null?"—":(est(per)?"~":"")+(mg<0?"−":"")+money(Math.abs(mg))}</b><small>${b.sold!=null?"Sold for "+money(num(b.sold)):b.ask!=null?"At asking price "+money(num(b.ask)):"Set an asking price"}</small></div>
-</div>
-<div class="group body" style="border-radius:14px"><div class="fields">
-<label class="f">Asking price<input type="text" inputmode="decimal" data-b="ask" data-fk="b:ask" value="${b.ask??""}" placeholder="$"></label>
-<label class="f">Sold for<input type="text" inputmode="decimal" data-b="sold" data-fk="b:sold" value="${b.sold??""}" placeholder="$"></label>
-</div><div class="row2"><input type="text" inputmode="decimal" data-fk="b:hrs" data-draft placeholder="Hours worked, like 1.5" style="flex:1 1 160px"><button class="btn" type="button" data-act="hours">Add hours</button></div>
-<p class="note" style="margin:8px 0 0">Margin = sold price (or asking price) minus cost per build. "~" means some prices are store prices, not what we paid.</p></div>`;
+const sum=l=>l.reduce((a,i)=>a+(cost(i)||0),0);
+let h="";
 
 let left=0,cnt=0,got=0;
 const groups=GROUPS.map(g=>[g,D.items.filter(i=>i.grp===g)]).filter(x=>x[1].length);
 const gl=groups.map(([g,its],gi)=>{const n=its.length,hh=its.filter(i=>i.bought_at).length;cnt+=n;got+=hh;
 const sub=sum(its),rem=its.filter(i=>!i.bought_at).reduce((a,i)=>a+(num(i.price)||0),0);
-return `<details class="${hh===n?"done":""}" data-ok="g:${esc(g)}"${ok("g:"+g)}><summary><h3>${esc(g)}</h3><span class="sm">${hh===n?"<b>All bought</b>":`<b>${hh}</b> of ${n} bought`}</span><span class="amt">~${money(hh===n?sub:rem)}<small>${hh===n?"spent":hh?"left":"total"}</small></span>${chev}<div class="pb" aria-hidden="true"><span style="width:${Math.round(hh/n*100)}%"></span></div></summary><div class="body" style="padding-block:0 8px">`+
+return `<details class="${hh===n?"done":""}" data-ok="g:${esc(g)}"${ok("g:"+g)}><summary><h3>${esc(g)}</h3><span class="sm">${hh===n?"<b>All bought</b>":`<b>${hh}</b> of ${n} bought`}</span><span class="amt">${hh===n&&its.every(i=>i.paid!=null)?"":"~"}${money(hh===n?sub:rem)}<small>${hh===n?"spent":hh?"left":"total"}</small></span>${chev}<div class="pb" aria-hidden="true"><span style="width:${Math.round(hh/n*100)}%"></span></div></summary><div class="body" style="padding-block:0 8px">`+
 its.map(i=>{const bo=!!i.bought_at;if(!bo)left+=num(i.price)||0;const ed=ui.item[i.id];
 return `<div class="row${bo?" got":""}"><input class="tick" type="checkbox" data-item="${esc(i.id)}"${bo?" checked":""} aria-label="Bought ${esc(i.name)}"><div class="nm">${i.url?`<a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.name)}</a>`:`<b>${esc(i.name)}</b>`}<div class="meta2"><span class="tag ${i.keep?"keep":"use"}">${i.keep?"Keep":"Every build"}</span>${bo?`<span class="note">Bought · ${esc(okOwner(i.bought_as)||"Someone")} ${esc(when(i.bought_at))}</span>`:i.note?`<span class="note">${esc(i.note)}</span>`:""}<button class="btn sm" type="button" data-act="item-edit" data-iid="${esc(i.id)}">${ed?"Close":"Edit"}</button></div></div><div class="pr">${i.paid!=null?money(num(i.paid))+"<em>paid</em>":i.price!=null?"~"+money(num(i.price))+(i.price_est?"<em>est.</em>":""):"—"}</div>
 ${ed?`<div class="edit" data-iid="${esc(i.id)}"><div class="fields">
@@ -446,7 +426,7 @@ ${ed?`<div class="edit" data-iid="${esc(i.id)}"><div class="fields">
 <label class="f wide">Link<input type="text" inputmode="url" data-if="url" data-fk="ie:${esc(i.id)}:url" value="${esc(i.url)}" placeholder="https://"></label>
 <label class="f">Type<select data-if="keep"><option value="false"${i.keep?"":" selected"}>Every build</option><option value="true"${i.keep?" selected":""}>Keep</option></select></label>
 </div><div class="row2"><button class="btn del" type="button" data-act="item-del" data-arm="Remove item" data-iid="${esc(i.id)}">Remove item</button></div></div>`:""}</div>`}).join("")+`</div></details>`}).join("");
-h+=`<div class="sh" style="margin-top:28px"><h2>Shopping list</h2><span>${got} of ${cnt} bought</span></div>
+h+=`<div class="sh"><h2>Shopping list</h2><span>${got} of ${cnt} bought</span></div>
 <div class="legend"><span><span class="tag keep">Keep</span>gear you buy once</span><span><span class="tag use">Every build</span>used up, buy again</span><span>Left to buy <b>~${money(left)}</b></span></div>
 <div class="group">${gl||'<div class="empty">Nothing on the list yet.</div>'}</div>
 <div class="foot-tools"><button class="btn" type="button" data-act="item-new">+ Add an item</button></div>`;
@@ -519,7 +499,7 @@ document.addEventListener("toggle",e=>{const d=e.target;if(!d.matches||!d.matche
 const was=opened.has(k);if(d.open)opened.add(k);else opened.delete(k);keep("squier-open",[...opened]);
 if(d.open&&!was&&(k.startsWith("j:")||k.startsWith("r:")))render()},true);
 document.addEventListener("keydown",e=>{
-if(e.key==="Enter"&&e.target.matches("input[data-k],input[data-if],input[data-b]")){e.preventDefault();e.target.blur();return}
+if(e.key==="Enter"&&e.target.matches("input[data-k],input[data-if]")){e.preventDefault();e.target.blur();return}
 if(e.key==="Enter"&&e.target.matches("input[data-fk^='st:']")){e.preventDefault();e.target.closest(".body").querySelector('[data-act="step-add"]').click();return}
 if((e.key==="Enter"||e.key===" ")&&e.target.matches(".lrow[role=button]")){e.preventDefault();e.target.click()}});
 $("asSeg").addEventListener("click",e=>{const b=e.target.closest("[data-as]");if(!b)return;me=b.dataset.as;keep("squier-as",me);drawAs();banner("");render()});
@@ -559,7 +539,6 @@ del:()=>act(()=>rpc("sq_job_del",P({jid})),"Job deleted"),
 "step-add":()=>{const v=fv("st:"+jid);if(!v)return;act(async()=>{await rpc("sq_step_add",P({jid,b:v}));clearDraft("st:"+jid);const el=document.querySelector(`[data-fk="st:${CSS.escape(jid)}"]`);if(el)el.value=""},"Step added")},
 "step-del":()=>act(()=>rpc("sq_step_set",P({sid:b.dataset.sid,act:"del",val:""})),"Step removed"),
 "job-add":()=>{const v=fv("aj:t");if(!v)return;act(async()=>{const nid=await rpc("sq_job_add",P({t:v,tr:fv("aj:tr"),ow:fv("aj:o")}));opened.add("j:"+nid);keep("squier-open",[...opened]);clearDraft("aj:t");ui.addJob=false},"Job added")},
-hours:()=>{const v=fv("b:hrs");if(!v)return;act(async()=>{await rpc("sq_build_set",P({bn:1,field:"hours",val:v}));clearDraft("b:hrs");const el=document.querySelector('[data-fk="b:hrs"]');if(el)el.value=""},"Hours added")},
 "item-add":()=>{const n=fv("ai:n");if(!n)return;act(async()=>{await rpc("sq_item_add",P({g:fv("ai:g"),nm:n,u:fv("ai:u"),pr:fv("ai:p"),kp:fv("ai:k")==="true"}));clearDraft("ai:n","ai:u","ai:p");ui.addItem=false},"Item added")},
 "item-del":()=>act(async()=>{await rpc("sq_item_set",P({iid:b.dataset.iid,field:"del",val:""}));delete ui.item[b.dataset.iid]},"Item removed"),
 "ref-add":()=>{const k=b.dataset.kind,ti=fv(`ar:${k}:t`);if(!ti)return;act(async()=>{await rpc("sq_ref_add",P({k,t:ti,b:fv(`ar:${k}:b`),u:fv(`ar:${k}:u`)}));clearDraft(`ar:${k}:t`,`ar:${k}:b`,`ar:${k}:u`);ui.addRef[k]=false},"Added")},
@@ -577,8 +556,6 @@ act(async()=>{await rpc("sq_item_set",P({iid,field:"bought",val:String(el.checke
 if(el.matches("[data-if]")){const iid=el.closest(".edit").dataset.iid,i=D.items.find(x=>x.id===iid);if(!i)return;const f=el.dataset.if,v=el.value.trim();
 const money1=f==="paid"||f==="price";if(money1?(v===""?i[f]==null:num(v.replace("$",""))===num(i[f])):v===(f==="keep"?String(!!i.keep):String(i[f]??"")))return;
 if(!needAs())return render();act(()=>rpc("sq_item_set",P({iid,field:f,val:v})));return}
-if(el.matches("[data-b]")){const b=D.builds.find(x=>x.n===1)||{},f=el.dataset.b,v=el.value.trim();if(num(v.replace("$",""))===num(b[f])&&!(v===""&&b[f]!=null))return;
-if(!needAs())return render();act(()=>rpc("sq_build_set",P({bn:1,field:f,val:v})));return}
 if(el.matches("[data-k]")){const d=el.closest("details[data-id]");if(!d)return;const jid=d.dataset.id,j=D.jobs.find(x=>x.id===jid);if(!j)return;
 const k=el.dataset.k,v=el.value.trim();
 if(k==="status"&&v==="waiting"){ui.wait[jid]=true;render();const w=document.querySelector(`[data-fk="w:${CSS.escape(jid)}"]`);if(w)w.focus();return}
