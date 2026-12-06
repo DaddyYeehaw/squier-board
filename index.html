@@ -145,11 +145,6 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
 .tabs button[aria-current=page]{color:var(--ink)}
 .tabs button[aria-current=page] svg{color:var(--or)}
 .tabs .bd{position:absolute;top:4px;left:calc(50% + 6px);background:var(--or);color:#0b0b0c;font-size:11px;font-weight:800;min-width:18px;height:18px;border-radius:9px;padding:0 5px;line-height:18px;text-align:center}
-.counts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
-.counts button{font:700 14px var(--font);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:40px;color:var(--ink);cursor:pointer}
-.counts button b{font-weight:900}
-.counts button.bad{background:var(--redbg);color:var(--red);border-color:transparent}
-.counts button.wt{background:var(--orbg);color:var(--ordk);border-color:transparent}
 .flags{display:flex;flex-wrap:wrap;gap:4px 6px;margin-top:4px}
 .flag{display:inline-block;font-size:12px;font-weight:700;line-height:1.5;padding:0 8px;border-radius:999px;white-space:nowrap}
 .flag.od{background:var(--red);color:#fff}
@@ -196,6 +191,11 @@ dialog p{color:var(--muted);margin:6px 0 14px;font-size:15px}
 dialog .err{color:var(--red);font-weight:700;margin-top:10px}
 input[type=date],input[type=number],input[type=url]{font:500 16px var(--font);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-height:44px;width:100%}
 .row2 label.f input,.row2 label.f textarea{flex:none}
+details.mini{margin-top:14px;border-top:1px solid var(--line)}
+details.mini>summary{display:block;min-height:44px;padding:12px 0 0;font-size:13px;font-weight:800;color:var(--muted)}
+details.mini>summary:hover{background:none}
+details.mini>summary::after{content:" ▾"}
+details.mini[open]>summary::after{content:" ▴"}
 .hint{font-size:14px;color:var(--muted);margin:0 2px 12px}
 </style>
 <style>
@@ -282,11 +282,11 @@ const okOwner=o=>PEOPLE.includes(o)?o:"";
 let pass=load("squier-pass")||"",me=load("squier-as");if(!PEOPLE.includes(me))me="";
 let tab=load("squier-tab");if(!TABS.some(t=>t[0]===tab))tab="now";
 let D={jobs:[],updates:[],steps:[],items:[],builds:[],refs:[],today:""},rev=-1,loaded=false;
-let person="all",flag="",showDone=load("squier-showdone")??true;
+let person="all",showDone=load("squier-showdone")??true;
 let seen=load("squier-seen");
 const opened=new Set(load("squier-open")||[]);
 const drafts={};
-const ui={wait:{},item:{},addRef:{},addItem:false,addJob:false,more:false};
+const ui={hist:{},wait:{},item:{},addRef:{},addItem:false,addJob:false,more:false};
 
 /* ---------- server ---------- */
 const rpc=async(fn,args={})=>{
@@ -319,35 +319,27 @@ f.stale=active&&j.status!=="waiting"&&!!j.updated_at&&ago(j.updated_at)>=7;
 f.checkLate=j.status==="review"&&!!j.check_by&&!!t&&j.check_by<t;
 f.bucket=!open?"Done":j.status==="review"?"Ready to close":j.status==="waiting"?"Waiting":f.late?"Overdue":f.today?"Today":f.soon?"This week":j.due?"Later":"No date";
 return f};
-const flagsHtml=(j,f)=>{const o=[];
+const flagsHtml=(j,f,rv=true)=>{const o=[];
 if(f.late)o.push(`<span class="flag od">Overdue ${plural(f.late,"day")}</span>`);
-else if(f.today)o.push(`<span class="flag dt">Due today</span>`);
-else if(j.due&&f.open&&j.status!=="review")o.push(`<span class="flag mut">Due ${md(j.due)}</span>`);
-if(j.status==="waiting")o.push(`<span class="flag bl">Waiting on ${esc(j.waiting_on)}${j.waiting_since?" since "+esc(when(j.waiting_since).split(" ")[0]):""}</span>`);
-if(f.nudge)o.push(`<span class="flag od">Nudge due</span>`);
-if(f.stale)o.push(`<span class="flag wt">No update 7+ days</span>`);
-if(j.status==="review")o.push(`<span class="flag ${f.checkLate?"od":"mut"}">${f.checkLate?"Check-by passed":"Check by "+md(j.check_by)}</span>`);
+else if(f.today||f.soon)o.push(`<span class="flag dt">Due ${f.today?"today":md(j.due)}</span>`);
+if(j.status==="waiting")o.push(`<span class="flag ${f.nudge?"od":"bl"}">Waiting on ${esc(j.waiting_on)}${f.nudge?" · nudge due":""}</span>`);
+if(rv&&j.status==="review")o.push(`<span class="flag ${f.checkLate?"od":"wt"}">Ready to close · check by ${md(j.check_by)}</span>`);
 return o.length?`<span class="flags">${o.join("")}</span>`:""};
+const quiet=(j,f)=>{const o=[];if(j.due&&f.open&&j.status!=="review"&&!f.late&&!f.today&&!f.soon)o.push("due "+md(j.due));if(f.stale)o.push("no update in "+Math.floor(ago(j.updated_at))+" days");return o.length?" · "+o.join(" · "):""};
 const canConfirm=j=>me&&me!==j.owner&&me!==j.done_as;
 const confirmer=j=>{const n=[...new Set([j.owner,j.done_as].filter(okOwner))];return n.length?"Someone other than "+n.join(" or ")+" confirms it.":"Someone else confirms it."};
 
 /* ---------- rendering helpers ---------- */
 const lrow=(j,right)=>{const f=info(j),s=nextStep(j);
-return `<div class="lrow" role="button" tabindex="0" data-go-job="${esc(j.id)}"><span class="t">${esc(j.title)}</span><span class="s">${s?`<span class="nx" style="color:var(--ordk);font-weight:700">Now: ${esc(s)}</span>`:"No steps yet"}${flagsHtml(j,f)}</span><span class="r">${right??(okOwner(j.owner)||"Unassigned")}</span></div>`};
+return `<div class="lrow" role="button" tabindex="0" data-go-job="${esc(j.id)}"><span class="t">${esc(j.title)}</span><span class="s">${s?`<span class="nx" style="color:var(--ordk);font-weight:700">Now: ${esc(s)}</span>`:"No steps yet"}${esc(quiet(j,f))}${flagsHtml(j,f)}</span><span class="r">${right??(okOwner(j.owner)||"Unassigned")}</span></div>`};
 const sec=(id,title,right,inner)=>`<section class="sec" aria-labelledby="${id}"><div class="sh"><h2 id="${id}">${title}</h2>${right?`<span>${right}</span>`:""}</div>${inner}</section>`;
 const ok=k=>opened.has(k)?" open":"";
 
 /* ---------- Now ---------- */
 const renderNow=()=>{
 const open=D.jobs.filter(j=>j.status!=="done"),F=new Map(open.map(j=>[j.id,info(j)]));
-const late=open.filter(j=>F.get(j.id).late).length,nud=open.filter(j=>F.get(j.id).nudge).length,rv=open.filter(j=>j.status==="review").length,st=open.filter(j=>F.get(j.id).stale).length,un=open.filter(j=>!okOwner(j.owner)).length;
-let h=`<div class="counts">`+
-`<button type="button" data-flag="open"><b>${open.length}</b> open</button>`+
-(late?`<button type="button" class="bad" data-flag="late"><b>${late}</b> overdue</button>`:"")+
-(nud?`<button type="button" class="bad" data-flag="nudge"><b>${nud}</b> to nudge</button>`:"")+
-(rv?`<button type="button" class="wt" data-flag="review"><b>${rv}</b> to confirm</button>`:"")+
-(st?`<button type="button" class="wt" data-flag="stale"><b>${st}</b> with no update 7+ days</button>`:"")+
-(un?`<button type="button" data-flag="none"><b>${un}</b> with no owner</button>`:"")+`</div>`;
+const un=open.filter(j=>!okOwner(j.owner)).length;
+let h="";
 
 /* new since last visit */
 const fresh=seen?D.updates.filter(u=>Date.parse(u.at)>seen&&u.as_name!==me):[];
@@ -372,14 +364,10 @@ h+=sec("h-mine",`Your jobs, ${esc(me)}`,mine.length?plural(mine.length,"job"):""
 const nj=open.filter(j=>F.get(j.id).nudge);
 if(nj.length)h+=sec("h-nudge","Needs a nudge","",`<p class="hint">Waiting 3+ days. Check in, then tap Nudged.</p><div class="group">${nj.map(j=>lrow(j,`<button class="btn" type="button" data-act="nudge" data-id="${esc(j.id)}">Nudged</button>`)).join("")}</div>`);
 
-/* questions */
-const q=D.refs.filter(r=>r.kind==="question");
-h+=sec("h-q","Open questions",q.length?q.length+" open":"",q.length?`<div class="group">${q.map(r=>`<div class="lrow" role="button" tabindex="0" data-go-ref="${esc(r.id)}"><span class="t">${esc(r.title)}</span><span class="s">${esc(r.body)}</span><span class="r">Answer ›</span></div>`).join("")}</div>`:`<p class="hint">No open questions.</p>`);
 $("t-now").innerHTML=h};
 
 /* ---------- Jobs ---------- */
-const FLAGS={open:"Open jobs",late:"Overdue",nudge:"To nudge",review:"Ready to close",stale:"No update 7+ days",none:"No owner"};
-const jobBody=j=>{const id=esc(j.id),st=j.status,ow=okOwner(j.owner),ss=stepsOf(j.id),mine=D.updates.filter(u=>u.job===j.id);
+const jobBody=j=>{const id=esc(j.id),st=j.status,ow=okOwner(j.owner),ss=stepsOf(j.id),mine=D.updates.filter(u=>u.job===j.id),notes=mine.filter(u=>u.kind!=="change"),hist=mine.filter(u=>u.kind==="change");
 const waitOpen=ui.wait[j.id]||st==="waiting";
 let h=`<div class="body">${j.detail?`<p class="note" style="margin:0 0 10px">${esc(j.detail)}</p>`:""}`;
 h+=`<div class="hd" style="margin-top:0">Steps</div><div class="steps">${ss.length?ss.map(s=>`<div class="row${s.done?" got":""}"><input class="tick" type="checkbox" data-step="${esc(s.id)}"${s.done?" checked":""} aria-label="Done: ${esc(s.body)}"><div class="nm"><span class="sb">${esc(s.body)}</span>${s.done?`<div class="note">${esc(okOwner(s.done_as)||"Someone")} · ${esc(when(s.done_at))}</div>`:""}</div><button class="btn x" type="button" data-act="step-del" data-sid="${esc(s.id)}" aria-label="Remove step">✕</button></div>`).join(""):`<div class="note" style="padding:6px 0">${j.step?"Old note: "+esc(j.step)+". ":""}No steps yet. Add the first one.</div>`}</div>`;
@@ -395,25 +383,25 @@ h+=st==="waiting"&&!ui.wait[j.id]?`<div class="callout">Waiting on <b>${esc(j.wa
 if(st==="review")h+=`<div class="callout rv"><b>Ready to close.</b> Marked by ${esc(okOwner(j.done_as)||"someone")} · check by ${md(j.check_by)}. ${esc(confirmer(j))}<div class="row2">${canConfirm(j)?`<button class="btn pri" type="button" data-act="confirm" data-id="${id}">Confirm it's done</button>`:""}<button class="btn" type="button" data-act="notyet">Not done yet</button></div></div>`;
 if(st==="done")h+=`<div class="callout"><b>Done.</b> Confirmed by ${esc(okOwner(j.updated_as)||"someone")}.<div class="row2"><button class="btn" type="button" data-act="reopen">Reopen</button></div></div>`;
 h+=`<div class="hd">Updates</div><div class="row2"><textarea data-fk="n:${id}" data-draft maxlength="1000" placeholder="Add an update"></textarea><button class="btn pri" type="button" data-act="post">Post</button></div>
-<ul class="log">${mine.length?mine.map(u=>`<li class="${u.kind==="change"?"chg":""}"><span class="meta"><b>${esc(okOwner(u.as_name)||"Someone")}</b> · ${esc(when(u.at))}</span>${esc(u.body)}</li>`).join(""):'<li class="chg">No updates yet.</li>'}</ul>
-<div class="row2"><label class="f" style="flex:1 1 160px">Job name<input type="text" data-k="title" maxlength="120" value="${esc(j.title)}"></label><button class="btn del" type="button" data-act="del" data-arm="Delete job" style="margin-top:21px">Delete job</button></div></div>`;
+<ul class="log">${notes.length?notes.map(logLi).join(""):'<li class="chg">No updates yet.</li>'}</ul>
+${hist.length?`<button class="btn sm" type="button" data-act="hist" style="margin-top:6px">${ui.hist[j.id]?"Hide history":`Show history (${hist.length})`}</button>${ui.hist[j.id]?`<ul class="log">${hist.map(logLi).join("")}</ul>`:""}`:""}
+<details class="mini" data-ok="je:${id}"${ok("je:"+j.id)}><summary>Edit job</summary><div class="row2"><label class="f" style="flex:1 1 160px">Job name<input type="text" data-k="title" maxlength="120" value="${esc(j.title)}"></label><button class="btn del" type="button" data-act="del" data-arm="Delete job" style="margin-top:21px">Delete job</button></div></details></div>`;
 return h};
+const logLi=u=>`<li class="${u.kind==="change"?"chg":""}"><span class="meta"><b>${esc(okOwner(u.as_name)||"Someone")}</b> · ${esc(when(u.at))}</span>${esc(u.body)}</li>`;
 const jobRow=j=>{const f=info(j),st=STATUS[j.status]?j.status:"todo",ow=okOwner(j.owner),s=nextStep(j);
-return `<details class="job${st==="done"?" done":""}" data-id="${esc(j.id)}" data-ok="j:${esc(j.id)}"${ok("j:"+j.id)}><summary><h3>${esc(j.title)}</h3><span class="sm">${s&&st!=="done"?`<span class="nx">Now: ${esc(s)}</span>`:st==="done"?"Done":"No steps yet"}${flagsHtml(j,f)}</span><span class="tag st st-${st}">${STATUS[st]}</span><span class="own${ow?"":" none"}">${ow||"Unassigned"}</span>${chev}</summary>${opened.has("j:"+j.id)?jobBody(j):""}</details>`};
+return `<details class="job${st==="done"?" done":""}" data-id="${esc(j.id)}" data-ok="j:${esc(j.id)}"${ok("j:"+j.id)}><summary><h3>${esc(j.title)}</h3><span class="sm">${s&&st!=="done"?`<span class="nx">Now: ${esc(s)}</span>`:st==="done"?"Done":"No steps yet"}${st!=="done"?esc(quiet(j,f)):""}${flagsHtml(j,f,false)}</span><span class="tag st st-${st}">${STATUS[st]}</span><span class="own${ow?"":" none"}">${ow||"Unassigned"}</span>${chev}</summary>${opened.has("j:"+j.id)?jobBody(j):""}</details>`};
 const renderJobs=()=>{
 const open=D.jobs.filter(j=>j.status!=="done");
 const cards=[...PEOPLE.map(p=>[p,p,open.filter(j=>j.owner===p).length]),["none","No owner",open.filter(j=>!okOwner(j.owner)).length]];
 let list=D.jobs.slice().sort((a,b)=>TRACKS.indexOf(a.track)-TRACKS.indexOf(b.track)||(a.ord||0)-(b.ord||0));
 if(person==="none")list=list.filter(j=>!okOwner(j.owner));else if(person!=="all")list=list.filter(j=>j.owner===person);
-if(flag){const t={open:j=>j.status!=="done",late:j=>info(j).late>0,nudge:j=>info(j).nudge,review:j=>j.status==="review",stale:j=>info(j).stale,none:j=>j.status!=="done"&&!okOwner(j.owner)}[flag];if(t)list=list.filter(t)}
 const doneN=list.filter(j=>j.status==="done").length;
-if(!showDone&&flag!=="open")list=list.filter(j=>j.status!=="done");
+if(!showDone)list=list.filter(j=>j.status!=="done");
 let rows="",cur=null;
 for(const j of list){const t=TRACKS.includes(j.track)?j.track:"Other";if(t!==cur){cur=t;rows+=`<div class="trk">${t==="Build"||t==="Brand"?t+" track":t}</div>`}rows+=jobRow(j)}
 const dn=D.jobs.filter(j=>j.status==="done").length;
 let h=`<div class="sh"><h2>Jobs</h2><span>${dn} of ${D.jobs.length} done</span></div>
 <div class="who">${cards.map(c=>`<button type="button" data-person="${c[0]}" aria-pressed="${person===c[0]}"><b>${c[2]}</b><span>${esc(c[1])}</span></button>`).join("")}</div>
-${flag?`<div class="counts" style="margin-bottom:12px"><button type="button" data-flag="">Showing: <b>${esc(FLAGS[flag]||flag)}</b> ✕</button></div>`:""}
 <div class="group">${rows||`<div class="empty">${D.jobs.length?"No jobs here.":"No jobs yet. Add the first one below."}</div>`}</div>
 <div class="foot-tools"><button class="btn" type="button" data-act="job-new">+ Add a job</button><button class="btn" type="button" data-act="showdone">${showDone?"Hide done jobs":`Show done jobs (${doneN})`}</button></div>`;
 if(ui.addJob)h+=`<div class="group body" style="margin-top:10px;border-radius:14px"><div class="fields">
@@ -518,7 +506,7 @@ document.querySelectorAll("[data-draft]").forEach(el=>{const d=drafts[el.dataset
 if(fk){const el=document.querySelector(`[data-fk="${CSS.escape(fk)}"]`);if(el){el.value=val;el.focus({preventScroll:true});if(sel)try{el.setSelectionRange(sel[0],sel[1])}catch(e){}}}};
 
 const go=(t,scrollTop=true)=>{tab=t;keep("squier-tab",t);render();if(scrollTop)window.scrollTo({top:0})};
-const goJob=id=>{person="all";flag="";opened.add("j:"+id);keep("squier-open",[...opened]);go("jobs",false);
+const goJob=id=>{person="all";opened.add("j:"+id);keep("squier-open",[...opened]);go("jobs",false);
 const el=document.querySelector(`details[data-id="${CSS.escape(id)}"]`);if(el)el.scrollIntoView({block:"start",behavior:"smooth"})};
 const goRef=id=>{opened.add("r:"+id);keep("squier-open",[...opened]);go("ref",false);
 const el=document.querySelector(`details[data-rid="${CSS.escape(id)}"]`);if(el){el.scrollIntoView({block:"start",behavior:"smooth"});const t=el.querySelector("textarea");if(t)t.focus({preventScroll:true})}};
@@ -546,11 +534,10 @@ const t=e.target;
 const gj=t.closest("[data-go-job]");if(gj&&!t.closest("button")){goJob(gj.dataset.goJob);return}
 const gr=t.closest("[data-go-ref]");if(gr){goRef(gr.dataset.goRef);return}
 const gt=t.closest("[data-go-tab]");if(gt){go(gt.dataset.goTab);return}
-const fl=t.closest("[data-flag]");if(fl){flag=fl.dataset.flag==="none"?"":fl.dataset.flag;person=fl.dataset.flag==="none"?"none":"all";go("jobs");return}
 const pb=t.closest("[data-person]");if(pb){person=person===pb.dataset.person?"all":pb.dataset.person;render();return}
 const b=t.closest("[data-act]");if(!b)return;
 const a=b.dataset.act,d=b.closest("details[data-id]"),jid=b.dataset.id||(d&&d.dataset.id);
-const local={more:()=>{ui.more=true;render()},showdone:()=>{showDone=!showDone;keep("squier-showdone",showDone);render()},
+const local={more:()=>{ui.more=true;render()},hist:()=>{ui.hist[jid]=!ui.hist[jid];render()},showdone:()=>{showDone=!showDone;keep("squier-showdone",showDone);render()},
 "job-new":()=>{ui.addJob=true;render();const el=document.querySelector('[data-fk="aj:t"]');el&&el.focus()},"job-cancel":()=>{ui.addJob=false;render()},
 "item-new":()=>{ui.addItem=true;render();const el=document.querySelector('[data-fk="ai:n"]');el&&el.focus()},"item-cancel":()=>{ui.addItem=false;render()},
 "item-edit":()=>{const i=b.dataset.iid;ui.item[i]=!ui.item[i];render()},
@@ -609,10 +596,12 @@ if(n&&okOwner(n.owner))$("cfmOwner").value=n.owner};
 const openConfirm=jid=>{const j=D.jobs.find(x=>x.id===jid);if(!j)return;if(!canConfirm(j))return banner(confirmer(j));cfmJob=j;
 const others=D.jobs.filter(x=>x.id!==j.id&&x.status!=="done").sort((a,b)=>TRACKS.indexOf(a.track)-TRACKS.indexOf(b.track)||(a.ord||0)-(b.ord||0));
 $("cfmTitle").textContent="Confirm: "+j.title;
-$("cfmText").textContent=others.length?"Before it closes, set what's next: the next job, who owns it, and its next step.":"This is the last open job. Confirm it's done.";
+$("cfmText").textContent=others.length?"Before it closes, check what's next. Change anything that's wrong.":"This is the last open job. Confirm it's done.";
 $("cfmNext").hidden=!others.length;
 $("cfmJob").innerHTML='<option value="">Pick the next job</option>'+others.map(x=>`<option value="${esc(x.id)}">${esc(x.track)} · ${esc(x.title)}${okOwner(x.owner)?" ("+esc(x.owner)+")":""}</option>`).join("");
 $("cfmOwner").innerHTML='<option value="">Pick who</option>'+PEOPLE.map(p=>`<option>${p}</option>`).join("");
+const same=others.filter(x=>x.track===j.track&&(x.ord||0)>(j.ord||0)),pick=same[0]||others[0];
+if(pick){$("cfmJob").value=pick.id;$("cfmOwner").value=okOwner(pick.owner)||okOwner(j.owner)||me}
 $("cfmStep").value="";$("cfmErr").hidden=true;cfmStepHint();$("cfm").showModal()};
 $("cfmJob").addEventListener("change",cfmStepHint);
 $("cfmCancel").addEventListener("click",()=>$("cfm").close());
